@@ -1,0 +1,470 @@
+{
+ "name": "Temas de Klak",
+ "themes": [
+  {
+   "bifrost": 1,
+   "id": "autopista-86",
+   "name": "Autopista 86",
+   "description": "Sol a rayas, palmeras y una carretera infinita al atardecer.",
+   "tags": [
+    "neon",
+    "oscuro",
+    "paisaje"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#1b0b34",
+    "accent": "#ff9d4d",
+    "accent2": "#e83e8c",
+    "text": "#fff0f6",
+    "panel": "#2d1350"
+   },
+   "dark": true,
+   "style": {
+    "panel": "cristal",
+    "font": "tecnica",
+    "radius": 8,
+    "blur": 10,
+    "focus": "brillo"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "menu",
+   "sounds": {
+    "pack": "consola"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "bolsillo-plateado",
+   "name": "Bolsillo plateado",
+   "description": "Pantalla de cristal líquido en grises y carcasa de aluminio. Muy sobrio.",
+   "tags": [
+    "gris",
+    "claro",
+    "portatil"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#c6cabf",
+    "accent": "#33382f",
+    "accent2": "#7d8577",
+    "text": "#1f231c",
+    "panel": "#d9dcd2"
+   },
+   "dark": false,
+   "style": {
+    "panel": "marco",
+    "font": "pixel",
+    "radius": 3,
+    "blur": 0,
+    "focus": "relleno"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "menu",
+   "sounds": {
+    "pack": "pixel"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "ciudad-de-noche",
+   "name": "Ciudad de noche",
+   "description": "Una ciudad pixelada bajo la luna, con las ventanas encendidas.",
+   "tags": [
+    "pixel",
+    "oscuro",
+    "paisaje"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#141a3a",
+    "accent": "#ffcf5c",
+    "accent2": "#ff7a8a",
+    "text": "#f2f4ff",
+    "panel": "#1f274f"
+   },
+   "dark": true,
+   "style": {
+    "panel": "cristal",
+    "font": "pixel",
+    "radius": 10,
+    "blur": 12,
+    "focus": "esquinas"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "tablero",
+   "sounds": {
+    "pack": "pixel"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "cuadricula-8-bits",
+   "name": "Cuadrícula 8 bits",
+   "description": "Papel cuadriculado, una raya roja y mucho blanco. Limpio y ordenado.",
+   "tags": [
+    "cuadros",
+    "claro",
+    "retro"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#f4f4f1",
+    "accent": "#d3202b",
+    "accent2": "#23252b",
+    "text": "#1b1c21",
+    "panel": "#ffffff"
+   },
+   "dark": false,
+   "style": {
+    "panel": "plano",
+    "font": "tecnica",
+    "radius": 4,
+    "blur": 0,
+    "focus": "borde"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "iconos",
+   "sounds": {
+    "pack": "consola"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "edicion-dorada",
+   "name": "Edición dorada",
+   "description": "Plástico dorado con purpurina y un sol grabado, como las ediciones especiales.",
+   "tags": [
+    "dorado",
+    "oscuro",
+    "aventura"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#2a1c05",
+    "accent": "#f2c14e",
+    "accent2": "#3f8f5b",
+    "text": "#fff5da",
+    "panel": "#3a2809"
+   },
+   "dark": true,
+   "style": {
+    "panel": "relieve",
+    "font": "redonda",
+    "radius": 14,
+    "focus": "brillo"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "orbita",
+   "sounds": {
+    "pack": "canal"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "fosforo-ambar",
+   "name": "Fósforo ámbar",
+   "description": "Un monitor de ordenador de 1983. Texto de máquina y brillo ámbar.",
+   "tags": [
+    "ordenador",
+    "oscuro",
+    "minimalista"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#120a00",
+    "accent": "#ffb000",
+    "accent2": "#8a5a00",
+    "text": "#ffcf66",
+    "panel": "#1d1200"
+   },
+   "dark": true,
+   "style": {
+    "panel": "plano",
+    "font": "mono",
+    "radius": 2,
+    "blur": 0,
+    "focus": "relleno"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "menu",
+   "sounds": {
+    "pack": "consola"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "indigo-translucido",
+   "name": "Índigo translúcido",
+   "description": "La carcasa que dejaba ver la placa: pistas, chips y tornillos bajo plástico violeta.",
+   "tags": [
+    "translucido",
+    "oscuro",
+    "portatil"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#2a2266",
+    "accent": "#9d8cff",
+    "accent2": "#4fd1c5",
+    "text": "#f3f0ff",
+    "panel": "#3a3180"
+   },
+   "dark": true,
+   "style": {
+    "panel": "cristal",
+    "font": "redonda",
+    "radius": 20,
+    "blur": 14,
+    "focus": "brillo"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "iconos",
+   "sounds": {
+    "pack": "burbuja"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "libreta-del-cole",
+   "name": "Libreta del cole",
+   "description": "Papel cuadriculado y garabatos a boli de mandos y cartuchos en el margen.",
+   "tags": [
+    "claro",
+    "dibujo"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#fbf8ee",
+    "accent": "#2458c6",
+    "accent2": "#d9344a",
+    "text": "#22304f",
+    "panel": "#ffffff"
+   },
+   "dark": false,
+   "style": {
+    "panel": "perla",
+    "font": "redonda",
+    "radius": 12,
+    "focus": "anillo"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "iconos",
+   "sounds": {
+    "pack": "madera"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "madera-del-78",
+   "name": "Madera del 78",
+   "description": "Panel de nogal, rendijas negras y franjas naranjas de los años setenta.",
+   "tags": [
+    "madera",
+    "oscuro",
+    "retro"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#1d130c",
+    "accent": "#f08a24",
+    "accent2": "#c8402a",
+    "text": "#fdf1e2",
+    "panel": "#2c1d12"
+   },
+   "dark": true,
+   "style": {
+    "panel": "relieve",
+    "font": "redonda",
+    "radius": 10,
+    "focus": "borde"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "tablero",
+   "sounds": {
+    "pack": "madera"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "salon-recreativo",
+   "name": "Salón recreativo",
+   "description": "Moqueta de neón, menú de máquina y una melodía de 8 bits. Trae sonidos y música propios.",
+   "tags": [
+    "arcade",
+    "oscuro",
+    "neon"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#0c0822",
+    "accent": "#ff3fa4",
+    "accent2": "#1fd6e8",
+    "text": "#f6f0ff",
+    "panel": "#1b1240"
+   },
+   "dark": true,
+   "style": {
+    "panel": "marco",
+    "font": "pixel",
+    "radius": 6,
+    "focus": "relleno"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "menu",
+   "sounds": {
+    "pack": "pixel",
+    "mover": "mover.wav",
+    "ok": "ok.wav",
+    "atras": "atras.wav",
+    "music": "musica.wav"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "tarjeta-fina",
+   "name": "Tarjeta fina",
+   "description": "Plástico blanco, franja naranja y letras negras. Sencillo y muy ochentero.",
+   "tags": [
+    "blanco",
+    "claro",
+    "retro"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#e9e7e0",
+    "accent": "#d9480f",
+    "accent2": "#2b2a28",
+    "text": "#24231f",
+    "panel": "#fbfaf6"
+   },
+   "dark": false,
+   "style": {
+    "panel": "relieve",
+    "font": "tecnica",
+    "radius": 8,
+    "focus": "anillo"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "tablero",
+   "sounds": {
+    "pack": "consola"
+   }
+  },
+  {
+   "bifrost": 1,
+   "id": "visor-rojo",
+   "name": "Visor rojo",
+   "description": "Todo en negro y rojo, como asomarse a un visor en la oscuridad.",
+   "tags": [
+    "rojo",
+    "oscuro",
+    "retro"
+   ],
+   "author": "Klak",
+   "version": "1.0.0",
+   "license": "CC BY 4.0",
+   "colors": {
+    "base": "#0a0002",
+    "accent": "#ff2638",
+    "accent2": "#8f0f1c",
+    "text": "#ffd9dc",
+    "panel": "#1c0408"
+   },
+   "dark": true,
+   "style": {
+    "panel": "marco",
+    "font": "pixel",
+    "radius": 4,
+    "focus": "borde"
+   },
+   "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+   },
+   "home": "orbita",
+   "sounds": {
+    "pack": "pixel"
+   }
+  }
+ ]
+}

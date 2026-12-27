@@ -1,0 +1,6 @@
+<resources>
+    <string name="boton_nombre">Klak: Pausetaste</string>
+    <string name="boton">Öffnet beim Spielen das Pausemenü über eine Taste am Controller und macht in diesem Moment ein Bild vom Spiel, falls du es behalten möchtest. Achtet nur während eines von hier gestarteten Spiels auf die Tasten. Liest den Bildschirminhalt nicht und sendet nichts ins Internet.</string>
+    <string name="partida">Spiel läuft</string>
+    <string name="partida_discord">Dein Discord-Profil zeigt, was du spielst</string>
+</resources>

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sin tipos de aviso ni lectura de ventanas: solo los botones y la captura. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:description="@string/boton" android:accessibilityFeedbackType="feedbackGeneric" android:canRequestFilterKeyEvents="true" android:canTakeScreenshot="true" android:canRetrieveWindowContent="false" />

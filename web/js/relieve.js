@@ -1,0 +1,24 @@
+let G;
+const VERT = '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}', HEAD = '#version 300 es\nprecision highp float;precision highp int;uniform ivec2 size;uniform sampler2D src;';
+const BLUR = HEAD + 'uniform vec2 sigma;uniform ivec2 dir;uniform int first;out vec4 o;void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 s=vec2(0.),w=vec2(0.);int n=int(ceil(sigma.y*2.6));for(int i=-n;i<=n;i++){vec2 t=texelFetch(src,clamp(p+dir*i,ivec2(0),size-1),0).rg;if(first==1)t=t.rr;vec2 k=exp(-.5*float(i*i)/(sigma*sigma));s+=t*k;w+=k;}o=vec4(s/w,0.,1.);}';
+const LAST = HEAD + 'uniform sampler2D grain;uniform sampler2D shade;uniform int mode;uniform int alto;uniform float amp;uniform float k;out vec4 o;float z(ivec2 p){p=clamp(p,ivec2(0),size-1);return texelFetch(src,p,0).r*2.55+texelFetch(grain,p&255,0).r*amp;}void main(){ivec2 p=ivec2(int(gl_FragCoord.x),alto-1-int(gl_FragCoord.y));if(mode==0){vec2 d=vec2(z(p+ivec2(1,0))-z(p-ivec2(1,0)),z(p+ivec2(0,1))-z(p-ivec2(0,1)))*k*.5;o=vec4(normalize(vec3(-d.x,d.y,1.))*.5+.5,1.);}else{vec2 t=texelFetch(src,p,0).rg;o=vec4(vec3(texelFetch(shade,min(p,textureSize(shade,0)-1),0).r*max(.35,1.-max(0.,(t.g-t.r)*2.55)*1.9)),1.);}}';
+export const apagaGpu = () => { const g = G; if (!g) return; G = undefined; g.gl.getExtension('WEBGL_lose_context')?.loseContext(); };
+export function gpu() {
+  if (G !== undefined) return G; try {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return G = null;
+    const make = f => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
+    const tex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+    G = { c, gl, blur: make(BLUR), last: make(LAST), src: tex(), sh: tex(), noise: tex(), a: tex(), b: tex(), fb: gl.createFramebuffer(), w: 0, h: 0 }; gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.bindVertexArray(gl.createVertexArray());
+    c.addEventListener('webglcontextlost', () => { G = undefined; });
+  } catch (e) { console.warn('Relieve por CPU:', e.message); G = null; } return G;
+}
+export function maps({ height, shade, normal, ao, k, amp, soft, wide, noise }) {
+  const q = gpu(), { gl, c } = q, w = height.width, h = height.height; if (c.width < w || c.height < h) { c.width = Math.max(c.width, w); c.height = Math.max(c.height, h); }
+  const bind = (n, t) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); }, put = (t, x) => { bind(0, t); if (x) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, x); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255])); };
+  if (!q.ready) { q.ready = 1; bind(0, q.noise); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, 256, 256, 0, gl.RED, gl.FLOAT, noise); }
+  if (q.w !== w || q.h !== h) { q.w = w; q.h = h; for (const t of [q.a, q.b]) { bind(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, w, h, 0, gl.RG, gl.HALF_FLOAT, null); } }
+  put(q.src, height); put(q.sh, shade); gl.disable(gl.BLEND); gl.viewport(0, 0, w, h); gl.bindFramebuffer(gl.FRAMEBUFFER, q.fb); const B = q.blur.u; gl.useProgram(q.blur.p); gl.uniform1i(B.src, 0); gl.uniform2i(B.size, w, h); gl.uniform2f(B.sigma, soft, wide);
+  for (const [from, to, x, y] of [[q.src, q.a, 1, 0], [q.a, q.b, 0, 1]]) { gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, to, 0); bind(0, from); gl.uniform2i(B.dir, x, y); gl.uniform1i(B.first, x); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, c.height - h, w, h); const L = q.last.u; gl.useProgram(q.last.p); gl.uniform1i(L.src, 0); gl.uniform1i(L.grain, 1); gl.uniform1i(L.shade, 2); gl.uniform2i(L.size, w, h); gl.uniform1i(L.alto, c.height); gl.uniform1f(L.amp, amp); gl.uniform1f(L.k, k); bind(1, q.noise); bind(2, q.sh); bind(0, q.b);
+  for (const [mode, out] of [[0, normal], [1, ao]]) { gl.uniform1i(L.mode, mode); gl.drawArrays(gl.TRIANGLES, 0, 3); out.getContext('2d').drawImage(c, 0, 0, w, h, 0, 0, w, h); }
+}

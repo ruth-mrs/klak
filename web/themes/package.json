@@ -1,0 +1,1 @@
+{ "name": "klak-temas", "private": true, "type": "module", "scripts": { "revisar": "node empaquetar.js" } }

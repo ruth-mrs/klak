@@ -1,0 +1,38 @@
+{
+ "bifrost": 1,
+ "id": "tarjeta-fina",
+ "name": "Tarjeta fina",
+ "description": "Plástico blanco, franja naranja y letras negras. Sencillo y muy ochentero.",
+ "tags": [
+  "blanco",
+  "claro",
+  "retro"
+ ],
+ "author": "Klak",
+ "version": "1.0.0",
+ "license": "CC BY 4.0",
+ "colors": {
+  "base": "#e9e7e0",
+  "accent": "#d9480f",
+  "accent2": "#2b2a28",
+  "text": "#24231f",
+  "panel": "#fbfaf6"
+ },
+ "dark": false,
+ "style": {
+  "panel": "relieve",
+  "font": "tecnica",
+  "radius": 8,
+  "focus": "anillo"
+ },
+ "wall": {
+  "type": "imagen",
+  "move": false,
+  "top": "arriba.svg",
+  "bottom": "abajo.svg"
+ },
+ "home": "tablero",
+ "sounds": {
+  "pack": "consola"
+ }
+}

@@ -1,0 +1,10 @@
+import { contrast } from '../themes/formato.js';
+export const toHsl = x => { const [r, g, b] = [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l = (M + m) / 2; return [d ? Math.round(60 * (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4)) : 0, d ? Math.round(100 * d / (1 - Math.abs(2 * l - 1))) : 0, Math.round(l * 100)]; };
+export const toHex = ([h, s, l]) => { l /= 100; const a = s / 100 * Math.min(l, 1 - l); return '#' + [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }).join(''); };
+export const claro = c => contrast('#ffffff', c) < 2.1;
+export function legible(c, base, min = 3.4) { let [h, s, l] = toHsl(c); const d = toHsl(base)[2] < 50 ? 3 : -3; for (let i = 0; i < 30 && contrast(toHex([h, s, l]), base) < min; i++) l = Math.max(4, Math.min(96, l + d)); return toHex([h, s, l]); }
+export function vivo(img) {
+  const n = 28, c = new OffscreenCanvas(n, n), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, B = Array.from({ length: 24 }, () => [0, 0, 0, 0]);
+  for (let i = 0; i < d.length; i += 4) { const r = d[i], v = d[i + 1], b = d[i + 2], M = Math.max(r, v, b), m = Math.min(r, v, b), s = M ? (M - m) / M : 0; if (s < .28 || M < 60) continue; const q = M - m, h = 60 * (M === r ? ((v - b) / q + 6) % 6 : M === v ? (b - r) / q + 2 : (r - v) / q + 4), w = s * s * (M / 255), k = B[Math.floor(h / 15) % 24]; k[0] += w; k[1] += r * w; k[2] += v * w; k[3] += b * w; }
+  let best = 0, at = -1; B.forEach((k, i) => { const v = k[0] + (B[(i + 1) % 24][0] + B[(i + 23) % 24][0]) * .5; if (v > best) { best = v; at = i; } }); if (at < 0 || best < 6) return null; const k = B[at][0] ? B[at] : B[(at + 1) % 24]; return '#' + [1, 2, 3].map(i => Math.round(k[i] / k[0]).toString(16).padStart(2, '0')).join('');
+}

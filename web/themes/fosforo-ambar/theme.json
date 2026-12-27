@@ -1,0 +1,39 @@
+{
+ "bifrost": 1,
+ "id": "fosforo-ambar",
+ "name": "Fósforo ámbar",
+ "description": "Un monitor de ordenador de 1983. Texto de máquina y brillo ámbar.",
+ "tags": [
+  "ordenador",
+  "oscuro",
+  "minimalista"
+ ],
+ "author": "Klak",
+ "version": "1.0.0",
+ "license": "CC BY 4.0",
+ "colors": {
+  "base": "#120a00",
+  "accent": "#ffb000",
+  "accent2": "#8a5a00",
+  "text": "#ffcf66",
+  "panel": "#1d1200"
+ },
+ "dark": true,
+ "style": {
+  "panel": "plano",
+  "font": "mono",
+  "radius": 2,
+  "blur": 0,
+  "focus": "relleno"
+ },
+ "wall": {
+  "type": "imagen",
+  "move": false,
+  "top": "arriba.svg",
+  "bottom": "abajo.svg"
+ },
+ "home": "menu",
+ "sounds": {
+  "pack": "consola"
+ }
+}

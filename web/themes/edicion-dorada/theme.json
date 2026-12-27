@@ -1,0 +1,38 @@
+{
+ "bifrost": 1,
+ "id": "edicion-dorada",
+ "name": "Edición dorada",
+ "description": "Plástico dorado con purpurina y un sol grabado, como las ediciones especiales.",
+ "tags": [
+  "dorado",
+  "oscuro",
+  "aventura"
+ ],
+ "author": "Klak",
+ "version": "1.0.0",
+ "license": "CC BY 4.0",
+ "colors": {
+  "base": "#2a1c05",
+  "accent": "#f2c14e",
+  "accent2": "#3f8f5b",
+  "text": "#fff5da",
+  "panel": "#3a2809"
+ },
+ "dark": true,
+ "style": {
+  "panel": "relieve",
+  "font": "redonda",
+  "radius": 14,
+  "focus": "brillo"
+ },
+ "wall": {
+  "type": "imagen",
+  "move": false,
+  "top": "arriba.svg",
+  "bottom": "abajo.svg"
+ },
+ "home": "orbita",
+ "sounds": {
+  "pack": "canal"
+ }
+}

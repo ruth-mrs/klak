@@ -1,0 +1,6 @@
+<resources>
+    <string name="boton_nombre">Klak: pause button</string>
+    <string name="boton">Opens the pause menu with a button on the controller while you play, and takes a picture of the game at that moment in case you want to keep it. It only listens to buttons during a game opened from here. It does not read what is on the screen or send anything to the internet.</string>
+    <string name="partida">Game in progress</string>
+    <string name="partida_discord">Your Discord profile shows what you are playing</string>
+</resources>

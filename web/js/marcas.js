@@ -1,0 +1,2 @@
+const nada = () => {}, cero = () => 0;
+export { nada as fuji, nada as atari, cero as lynx, nada as snk, nada as neogeo, nada as pocketP, nada as neogeoPocket, nada as heSystem, cero as hucard, nada as turbografx, nada as pcengine, nada as cisne, nada as wonderswan, nada as xbox, cero as xbox360, nada as virtualboy, nada as gameGear, nada as gearLogo, nada as megaCd, nada as masterSystem, nada as compact, nada as vtech, nada as vsmile, nada as rebanada, nada as esfera };

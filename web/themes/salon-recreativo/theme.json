@@ -1,0 +1,42 @@
+{
+ "bifrost": 1,
+ "id": "salon-recreativo",
+ "name": "Salón recreativo",
+ "description": "Moqueta de neón, menú de máquina y una melodía de 8 bits. Trae sonidos y música propios.",
+ "tags": [
+  "arcade",
+  "oscuro",
+  "neon"
+ ],
+ "author": "Klak",
+ "version": "1.0.0",
+ "license": "CC BY 4.0",
+ "colors": {
+  "base": "#0c0822",
+  "accent": "#ff3fa4",
+  "accent2": "#1fd6e8",
+  "text": "#f6f0ff",
+  "panel": "#1b1240"
+ },
+ "dark": true,
+ "style": {
+  "panel": "marco",
+  "font": "pixel",
+  "radius": 6,
+  "focus": "relleno"
+ },
+ "wall": {
+  "type": "imagen",
+  "move": false,
+  "top": "arriba.svg",
+  "bottom": "abajo.svg"
+ },
+ "home": "menu",
+ "sounds": {
+  "pack": "pixel",
+  "mover": "mover.wav",
+  "ok": "ok.wav",
+  "atras": "atras.wav",
+  "music": "musica.wav"
+ }
+}

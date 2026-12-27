@@ -1,0 +1,12 @@
+import { mkCanvas } from './art.js';
+function paisaje(q, W, H, [cielo, luz, sol, lejos, cerca, suelo]) {
+  const g = q.createLinearGradient(0, 0, 0, H); g.addColorStop(0, cielo); g.addColorStop(1, luz); q.fillStyle = g; q.fillRect(0, 0, W, H); q.fillStyle = sol; q.beginPath(); q.arc(W * .66, H * .42, H * .17, 0, 7); q.fill();
+  const loma = (c, y, a, f, n) => { q.fillStyle = c; q.beginPath(); q.moveTo(0, H); for (let i = 0; i <= 48; i++) { const x = i / 48; q.lineTo(x * W, H * (y - a * Math.sin(x * n + f) - a * .4 * Math.sin(x * n * 2.3 + f * 2))); } q.lineTo(W, H); q.fill(); };
+  loma(lejos, .62, .09, .6, 5); loma(cerca, .75, .07, 2.4, 6.4); loma(suelo, .9, .05, 4.4, 4.2);
+  q.fillStyle = suelo; for (const [x, s] of [[.17, 1], [.25, .7], [.84, .85]]) { const X = W * x, Y = H * .88, r = H * .15 * s; q.beginPath(); q.moveTo(X, Y - r * 1.9); q.lineTo(X + r * .62, Y); q.lineTo(X - r * .62, Y); q.fill(); }
+}
+const puntos = (W, H, P, duro) => (g, w, h) => { const c = mkCanvas(W, H); paisaje(c.getContext('2d'), W, H, P); g.imageSmoothingEnabled = !duro; g.drawImage(c, 0, 0, w, h); }, liso = P => (g, w, h) => paisaje(g, w, h, P);
+const VERDE = ['#9aac4e', '#95a74a', '#7f9140', '#7f9140', '#5a6d30', '#2f3d1c'], GRIS = ['#b9c0b4', '#b4bcb0', '#98a095', '#8e968b', '#666d65', '#2b302c'], DIA = ['#3f8fe0', '#bfe6f7', '#ffe08a', '#7ab7c9', '#4fa07c', '#2b6b57'], TARDE = ['#3a2f7d', '#f2936b', '#ffd98a', '#8a4f8e', '#5a3474', '#2c1d4d'], NOCHE = ['#0b1330', '#27406f', '#e9eef8', '#27406f', '#182a50', '#0a1228'], CLARO = ['#eef4f8', '#d3e2ea', '#ffffff', '#b7cfda', '#8fb2bf', '#5f8794'], CORAL = ['#ff8f70', '#ffd6b0', '#fff3d6', '#f2705f', '#c9484f', '#7d2438'];
+export const BOOT = { gb: puntos(80, 72, VERDE, 1), gbc: puntos(160, 144, DIA, 1), gba: puntos(240, 160, TARDE, 1), ds: puntos(256, 192, CLARO), aviso: (g, w, h) => { liso(CLARO)(g, w, h); g.fillStyle = '#ffffffd0'; g.fillRect(0, h * .4, w, h * .2); g.fillStyle = '#3f6470'; g.font = `400 ${h * .075}px Arimo,Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Toca para continuar', w / 2, h / 2, w * .9); },
+  '3ds': liso(['#dfeaf4', '#f6e6ee', '#ffffff', '#c3b7d8', '#8f86b8', '#575283']), casa: liso(DIA), psp: liso(NOCHE), vita: liso(['#1d4f9c', '#7fd0dc', '#f4fbff', '#3f8fb8', '#22688f', '#103a5a']), switch: liso(CORAL), switch2: liso(TARDE) };
+export const ARR = { gg: puntos(160, 144, DIA, 1), ngpc: puntos(160, 152, TARDE, 1), ngp: puntos(160, 152, GRIS, 1), wsc: puntos(224, 144, CORAL, 1), ws: puntos(224, 144, GRIS, 1), lynx: puntos(160, 102, NOCHE, 1) };

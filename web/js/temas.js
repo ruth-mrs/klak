@@ -1,0 +1,41 @@
+import { $t } from './idioma.js';
+import { app } from './kit.js'; import { getImage, putImage, dropImages, BUILTIN } from './state.js';
+import { parse, filesOf, limitOf, toManifest, LIMITS } from '../themes/formato.js';
+export const themeOf = id => { const { P } = app; if (BUILTIN[id]) return { ...BUILTIN[id], id }; if (P.installed[id]) return P.installed[id]; const m = /^u(\d+)$/.exec(id || ''); return m && P.saved[m[1]] ? { ...P.saved[m[1]], id } : null; };
+const newer = (a, b) => { const [x, y] = [a, b].map(v => String(v || '0').split('.').map(n => parseInt(n) || 0)); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+async function install(manifest, read, from) {
+  const { theme, errors } = parse(manifest); if (!theme) throw new Error(errors[0]); if (BUILTIN[theme.id]) throw new Error($t('Ese nombre de tema ya lo usa Klak')); const got = []; let total = 0;
+  for (const p of filesOf(theme)) { const b = await read(p); if (!b) throw new Error($t('Falta el archivo') + ' ' + p); if (b.size > limitOf(p)) throw new Error($t('{0} ocupa demasiado', p)); if ((total += b.size) > LIMITS.total) throw new Error($t('El tema ocupa demasiado')); got.push([p, new Blob([b], { type: typeOf(p) })]); }
+  await dropImages(`tema/${theme.id}/`); for (const [p, b] of got) await putImage(`tema/${theme.id}/${p}`, b); app.P.installed[theme.id] = { ...theme, src: theme.id, from: from || '' }; app.save(); return app.P.installed[theme.id];
+}
+const typeOf = p => ({ svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', ogg: 'audio/ogg', mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4' })[p.split('.').pop().toLowerCase()] || 'application/octet-stream';
+export async function remove(id) { delete app.P.installed[id]; await dropImages(`tema/${id}/`); app.save(); }
+export const installFrom = e => install(e.manifest, async p => { const r = await fetch(new URL(p, e.dir), { cache: 'no-store', signal: AbortSignal.timeout(30000) }); return r.ok ? r.blob() : null; }, e.source);
+export const state = e => { const has = app.P.installed[e.id]; return !has ? 'nuevo' : newer(e.version, has.version) ? 'actualizar' : 'instalado'; };
+
+const OWN = new URL('themes/index.json', document.baseURI).href;
+export function catalogUrl(s) { s = s.trim(); let m; if ((m = /^(?:https:\/\/github\.com\/)?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:\/tree\/([\w./-]+))?\/?$/.exec(s))) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3] || 'HEAD'}/index.json`; try { const u = new URL(s); if (u.protocol !== 'https:') return null; if (!u.pathname.endsWith('.json')) u.pathname = u.pathname.replace(/\/?$/, '/index.json'); return u.href; } catch { return null; } }
+export async function catalog(url) {
+  const r = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(20000) }); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status }); const j = await r.json(); if (!Array.isArray(j?.themes)) throw new Error($t('Esa dirección no es un catálogo de temas'));
+  return { name: String(j.name || $t('Catálogo')).slice(0, 40), themes: j.themes.slice(0, 500).flatMap(m => { const { theme } = parse(m); if (!theme || BUILTIN[theme.id]) return []; const dir = new URL(`./${theme.id}/`, url).href; return [{ ...theme, remote: dir, dir, manifest: m, source: url }]; }) };
+}
+let loaded = null; export async function store(force) { if (loaded && !force) return loaded; const urls = [OWN, ...app.P.catalogs]; const all = await Promise.allSettled(urls.map(catalog)); const seen = new Set(); loaded = { sources: urls.map((u, i) => ({ url: u, own: u === OWN, name: all[i].value?.name || u, n: all[i].value?.themes.length || 0, error: all[i].reason ? all[i].reason.message : '' })), themes: all.flatMap(a => a.value?.themes || []).filter(t => !seen.has(t.id) && seen.add(t.id)) }; return loaded; }
+export const forgetStore = () => { loaded = null; };
+
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; }), crc = b => { let c = ~0; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };
+export async function unzip(blob, max = LIMITS.total) {
+  if (blob.size > max) throw new Error($t('El archivo ocupa demasiado')); const b = new Uint8Array(await blob.arrayBuffer()), v = new DataView(b.buffer), out = new Map(); let e = b.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error($t('No es un archivo .zip'));
+  let p = v.getUint32(e + 16, true), room = max * 2; for (let i = v.getUint16(e + 10, true); i--;) { if (v.getUint32(p, true) !== 0x02014b50) throw new Error($t('El .zip está dañado')); const how = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), real = v.getUint32(p + 24, true), n = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true), name = new TextDecoder().decode(b.subarray(p + 46, p + 46 + n)).replace(/\\/g, '/'); p += 46 + n + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); if (name.endsWith('/') || name.includes('..')) continue; if ((room -= real) < 0) throw new Error($t('El tema ocupa demasiado')); const s = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true), raw = b.subarray(s, s + size); if (how !== 0 && how !== 8) throw new Error($t('El .zip usa una compresión que no se puede leer')); out.set(name, how ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob() : new Blob([raw])); }
+  return out;
+}
+export async function zip(files) {
+  const parts = [], dir = []; let at = 0; for (const [name, blob] of files) { const d = new Uint8Array(await blob.arrayBuffer()), n = new TextEncoder().encode(name), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46)), k = crc(d); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x800, true); h.setUint16(12, 33, true); h.setUint32(14, k, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x800, true); c.setUint16(14, 33, true); c.setUint32(16, k, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, at, true); parts.push(h, n, d); dir.push(c, n); at += 30 + n.length + d.length; }
+  const size = dir.reduce((s, x) => s + x.byteLength, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, at, true); return new Blob([...parts, ...dir, e], { type: 'application/zip' });
+}
+export async function importZip(blob) { const f = await unzip(blob), key = [...f.keys()].find(k => /(^|\/)theme\.json$/.test(k)); if (!key) throw new Error($t('El .zip no contiene theme.json')); const root = key.slice(0, -10); let m; try { m = JSON.parse(await f.get(key).text()); } catch { throw new Error($t('theme.json tiene un error de escritura')); } return install(m, async p => f.get(root + p), 'zip'); }
+export async function exportZip(t, name) {
+  const id = 'tema-' + (name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'mio'), q = { ...t, files: { ...t.files } }, files = []; for (const p of filesOf(t)) { const b = await getImage(`tema/${t.src || t.id}/${p}`); if (b) files.push([`${id}/${p}`, b]); }
+  if (t.wall === 'imagen' && !q.files.top && !q.files.bottom) { const b = await getImage('wall'); if (b) { files.push([`${id}/fondo.webp`, b]); q.files.top = q.files.bottom = 'fondo.webp'; } else q.wall = 'liso'; }
+  const o = app.P.installed[t.src], from = o && o.author !== app.P.name ? $t('Basado en «{0}», de {1}.', o.name, o.author) : ''; if (o) { q.version = '1.0.0'; q.url = ''; }
+  const m = toManifest(q, { id, name: name.slice(0, 28), description: from || t.description, author: app.P.name === 'YO' ? $t('Anónimo') : app.P.name }); return { id, blob: await zip([[`${id}/theme.json`, new Blob([JSON.stringify(m, null, 2)])], ...files]) };
+}

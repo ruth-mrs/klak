@@ -1,0 +1,39 @@
+{
+ "bifrost": 1,
+ "id": "cuadricula-8-bits",
+ "name": "Cuadrícula 8 bits",
+ "description": "Papel cuadriculado, una raya roja y mucho blanco. Limpio y ordenado.",
+ "tags": [
+  "cuadros",
+  "claro",
+  "retro"
+ ],
+ "author": "Klak",
+ "version": "1.0.0",
+ "license": "CC BY 4.0",
+ "colors": {
+  "base": "#f4f4f1",
+  "accent": "#d3202b",
+  "accent2": "#23252b",
+  "text": "#1b1c21",
+  "panel": "#ffffff"
+ },
+ "dark": false,
+ "style": {
+  "panel": "plano",
+  "font": "tecnica",
+  "radius": 4,
+  "blur": 0,
+  "focus": "borde"
+ },
+ "wall": {
+  "type": "imagen",
+  "move": false,
+  "top": "arriba.svg",
+  "bottom": "abajo.svg"
+ },
+ "home": "iconos",
+ "sounds": {
+  "pack": "consola"
+ }
+}

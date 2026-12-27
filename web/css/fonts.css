@@ -1,0 +1,40 @@
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;src:url(../fonts/m-plus-rounded-1c-latin-500-normal.woff2)}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:700;src:url(../fonts/m-plus-rounded-1c-latin-700-normal.woff2)}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;src:url(../fonts/m-plus-rounded-1c-latin-800-normal.woff2)}
+@font-face{font-family:"Chakra Petch";font-weight:500;src:url(../fonts/chakra-petch-latin-500-normal.woff2)}
+@font-face{font-family:"Chakra Petch";font-weight:700 800;src:url(../fonts/chakra-petch-latin-700-normal.woff2)}
+@font-face{font-family:"Pixelify Sans";font-weight:400 500;src:url(../fonts/pixelify-sans-latin-500-normal.woff2)}
+@font-face{font-family:"Pixelify Sans";font-weight:700 800;src:url(../fonts/pixelify-sans-latin-700-normal.woff2)}
+@font-face{font-family:"Cinzel Decorative";font-weight:900;src:url(../fonts/cinzel-decorative-latin-900-normal.woff2)}
+@font-face{font-family:"Bungee";src:url(../fonts/bungee-latin-400-normal.woff2)}
+@font-face{font-family:"Bowlby One";src:url(../fonts/bowlby-one-latin-400-normal.woff2)}
+@font-face{font-family:"Press Start 2P";src:url(../fonts/press-start-2p-latin-400-normal.woff2)}
+@font-face{font-family:"Titan One";src:url(../fonts/titan-one-latin-400-normal.woff2)}
+@font-face{font-family:"Black Ops One";src:url(../fonts/black-ops-one-latin-400-normal.woff2)}
+@font-face{font-family:"Audiowide";src:url(../fonts/audiowide-latin-400-normal.woff2)}
+@font-face{font-family:"Bangers";src:url(../fonts/bangers-latin-400-normal.woff2)}
+@font-face{font-family:"Monoton";src:url(../fonts/monoton-latin-400-normal.woff2)}
+@font-face{font-family:"Jersey 15";src:url(../fonts/jersey-15-latin-400-normal.woff2);size-adjust:122%}
+
+@font-face{font-family:"Cabin";src:url(../fonts/cabin-latin-700-italic.woff2);font-weight:700;font-style:italic}
+@font-face{font-family:"Cabin";src:url(../fonts/cabin-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Arimo";src:url(../fonts/arimo-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Arimo";src:url(../fonts/arimo-latin-700-normal.woff2);font-weight:700}
+
+/* Letras variables: un solo archivo con todos los grosores */
+@font-face{font-family:"Outfit";font-weight:100 900;src:url(../fonts/outfit-latin-wght-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:100 900;src:url(../fonts/inter-latin-wght-normal.woff2)}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url(../fonts/nunito-latin-wght-normal.woff2)}
+@font-face{font-family:"Sora";font-weight:100 800;src:url(../fonts/sora-latin-wght-normal.woff2);size-adjust:94%}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;src:url(../fonts/space-grotesk-latin-wght-normal.woff2)}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:200 800;src:url(../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2)}
+@font-face{font-family:"Lora";font-weight:400 700;src:url(../fonts/lora-latin-wght-normal.woff2)}
+/* Las de rótulo, ajustadas para que ocupen lo mismo que las demás cuando hacen de título */
+@font-face{font-family:"T Arcade";font-weight:100 900;src:url(../fonts/press-start-2p-latin-400-normal.woff2);size-adjust:62%}
+@font-face{font-family:"T Cartel";font-weight:100 900;src:url(../fonts/bungee-latin-400-normal.woff2);size-adjust:84%}
+@font-face{font-family:"T Comic";font-weight:100 900;src:url(../fonts/bangers-latin-400-normal.woff2);size-adjust:112%}
+@font-face{font-family:"T Carreras";font-weight:100 900;src:url(../fonts/audiowide-latin-400-normal.woff2);size-adjust:88%}
+@font-face{font-family:"T Gordita";font-weight:100 900;src:url(../fonts/titan-one-latin-400-normal.woff2);size-adjust:94%}
+@font-face{font-family:"T Epica";font-weight:100 900;src:url(../fonts/cinzel-decorative-latin-900-normal.woff2);size-adjust:86%}
+@font-face{font-family:"T Plantilla";font-weight:100 900;src:url(../fonts/black-ops-one-latin-400-normal.woff2);size-adjust:92%}
+@font-face{font-family:"T Neon";font-weight:100 900;src:url(../fonts/monoton-latin-400-normal.woff2);size-adjust:86%}

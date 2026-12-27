@@ -1,0 +1,6 @@
+<resources>
+    <string name="boton_nombre">Klak：ポーズボタン</string>
+    <string name="boton">プレイ中にコントローラーのボタンでポーズメニューを開き、保存したいときのためにその瞬間のゲーム画面を撮影します。反応するのは、ここから開いたゲームの最中だけです。画面の内容を読み取ったり、インターネットに送ったりすることはありません。</string>
+    <string name="partida">プレイ中</string>
+    <string name="partida_discord">Discord のプロフィールに遊んでいるゲームが表示されます</string>
+</resources>

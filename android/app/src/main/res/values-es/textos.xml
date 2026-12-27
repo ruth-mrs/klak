@@ -1,0 +1,6 @@
+<resources>
+    <string name="boton_nombre">Klak: botón de pausa</string>
+    <string name="boton">Abre el menú de pausa con un botón del mando mientras juegas y hace una foto del juego en ese momento, por si quieres guardarla. Solo atiende a los botones durante una partida abierta desde aquí. No lee lo que hay en la pantalla ni envía nada a internet.</string>
+    <string name="partida">Partida en curso</string>
+    <string name="partida_discord">Tu perfil de Discord muestra a qué juegas</string>
+</resources>

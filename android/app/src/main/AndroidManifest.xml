@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Carátulas, tienda de temas y las cuentas que se conecten en Ajustes -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- «Jugando a…» en Discord: mantiene Klak en marcha durante la partida -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- «Cerrar el juego» en el menú de pausa -->
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <!-- Paquetes que Klak necesita ver para lanzarlos -->
+    <queries>
+        <intent><action android:name="com.discord.socialsdk.rpc.IDiscordRpcService" /></intent>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <package android:name="com.retroarch.aarch64" /><package android:name="com.retroarch.ra32" /><package android:name="com.retroarch" />
+        <package android:name="me.magnum.melonds" /><package android:name="me.magnum.melondualds" /><package android:name="com.dsemu.drastic" />
+        <package android:name="org.azahar_emu.azahar" /><package android:name="io.github.lime3ds.android" /><package android:name="org.dolphinemu.dolphinemu" />
+        <package android:name="org.ppsspp.ppsspp" /><package android:name="org.ppsspp.ppssppgold" /><package android:name="com.github.stenzek.duckstation" />
+        <package android:name="org.mupen64plusae.v3.fzurita" /><package android:name="org.mupen64plusae.v3.fzurita.pro" /><package android:name="org.mupen64plusae.v3.fzurita.amazon" />
+        <package android:name="xyz.aethersx2.android" /><package android:name="xyz.aethersx2.tturnip" /><package android:name="xyz.aethersx2.cturnip" /><package android:name="info.cemu.cemu" /><package android:name="info.cemu.Cemu" />
+        <package android:name="org.vita3k.emulator" /><package android:name="org.vita3k.emulator.ikhoeyZX" /><package android:name="com.sbro.emucorev" />
+        <package android:name="aenu.ax360e" /><package android:name="aenu.ax360e.free" /><package android:name="xendroid.compose" /><package android:name="com.izzy2lost.x1box" /><package android:name="com.rfandango.haku_x" />
+        <package android:name="aenu.aps3e" /><package android:name="aenu.aps3e.premium" /><package android:name="com.armsx3" /><package android:name="com.bachatas4.android" /><package android:name="com.bachatas4.android.github" />
+        <package android:name="com.flycast.emulator" /><package android:name="io.recompiled.redream" /><package android:name="org.devmiyax.yabasanshioro2" /><package android:name="org.devmiyax.yabasanshioro2.pro" />
+        <package android:name="com.dsmile.emulator" /><package android:name="com.seleuco.mame4d2024" />
+        <package android:name="come.nanodata.armsx2" /><package android:name="com.armsx2" /><package android:name="com.armsx2.nightly" />
+        <package android:name="dev.eden.eden_emulator" /><package android:name="dev.eden.eden_emulator.nightly" /><package android:name="dev.legacy.eden_emulator" /><package android:name="dev.legacy.eden_emulator.nightly" />
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="content" android:mimeType="application/octet-stream" /></intent>
+    </queries>
+    <application android:label="${nombre}" android:icon="@mipmap/ic_launcher" android:theme="@style/Bifrost" android:localeConfig="@xml/idiomas" android:allowBackup="true" android:hardwareAccelerated="true" android:resizeableActivity="true">
+        <activity android:name=".TopActivity" android:exported="true" android:launchMode="singleTask" android:stateNotNeeded="true" android:excludeFromRecents="false" android:windowSoftInputMode="adjustPan"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode|fontScale">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity>
+        <activity android:name=".BottomActivity" android:exported="false" android:launchMode="singleTask" android:taskAffinity="${applicationId}.bottom" android:excludeFromRecents="true" android:windowSoftInputMode="adjustPan"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode|fontScale" />
+        <!-- Menú de pausa: transparente y encima del juego -->
+        <activity android:name=".PauseActivity" android:exported="false" android:launchMode="singleTask" android:taskAffinity="${applicationId}.pausa" android:excludeFromRecents="true" android:theme="@style/Bifrost.Pausa" android:screenOrientation="behind"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode|fontScale" />
+        <service android:name=".PauseKeys" android:exported="false" android:label="@string/boton_nombre" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/boton" />
+        </service>
+        <service android:name=".PlayingService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Mantiene en el perfil de Discord el juego que se ha abierto desde ${nombre} hasta que termina la partida" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,39 @@
+{
+ "bifrost": 1,
+ "id": "indigo-translucido",
+ "name": "Índigo translúcido",
+ "description": "La carcasa que dejaba ver la placa: pistas, chips y tornillos bajo plástico violeta.",
+ "tags": [
+  "translucido",
+  "oscuro",
+  "portatil"
+ ],
+ "author": "Klak",
+ "version": "1.0.0",
+ "license": "CC BY 4.0",
+ "colors": {
+  "base": "#2a2266",
+  "accent": "#9d8cff",
+  "accent2": "#4fd1c5",
+  "text": "#f3f0ff",
+  "panel": "#3a3180"
+ },
+ "dark": true,
+ "style": {
+  "panel": "cristal",
+  "font": "redonda",
+  "radius": 20,
+  "blur": 14,
+  "focus": "brillo"
+ },
+ "wall": {
+  "type": "imagen",
+  "move": false,
+  "top": "arriba.svg",
+  "bottom": "abajo.svg"
+ },
+ "home": "iconos",
+ "sounds": {
+  "pack": "burbuja"
+ }
+}

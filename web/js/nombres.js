@@ -1,0 +1,1 @@
+export const norm = s => s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/^(.*?), (the|a|an|el|la|los|las|le|les|der|die|das)\b/i, '$2 $1').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/\b(the|a|an|el|la|los|las|version|edicion)\b/g, ' ').replace(/[^a-z0-9]+/g, '');

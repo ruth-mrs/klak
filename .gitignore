@@ -1,0 +1,16 @@
+# Compilación
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# La firma no se publica nunca
+*.jks
+*.keystore
+firma.properties
+
+node_modules/
+.DS_Store
+Thumbs.db
+.idea/
