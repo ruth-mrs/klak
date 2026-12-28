@@ -1,4 +1,4 @@
-# Klak 1.1
+# Klak 1.1.1
 
 ## Not connected with the manufacturers
 Klak is an independent app made by fans. It isn’t affiliated with Nintendo, Sony, Sega, Microsoft, Atari, SNK, NEC, Bandai, VTech, AYN or any other company. None of them sponsors or has approved it.

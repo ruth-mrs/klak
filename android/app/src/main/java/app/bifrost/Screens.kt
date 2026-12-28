@@ -74,7 +74,14 @@ abstract class ScreenActivity : Activity() {
             .addPathHandler("/album/") { Album.open(this, it) }
             .addPathHandler("/manual/") { Manual.open(this, it) }
             .build()
-        web = WebView(this).apply {
+        // Si lo último fue tocar la pantalla, Android se queda con la primera pulsación de la cruceta solo para salir del modo táctil.
+        // Se coge antes de que la vea, salvo con el teclado abierto, que la usa para moverse.
+        web = object : WebView(this) {
+            override fun dispatchKeyEventPreIme(e: KeyEvent) =
+                if (isInTouchMode && e.keyCode in KeyEvent.KEYCODE_DPAD_UP..KeyEvent.KEYCODE_DPAD_CENTER && !typing()) this@ScreenActivity.dispatchKeyEvent(e) else super.dispatchKeyEventPreIme(e)
+        }.apply {
+            isFocusableInTouchMode = true
+            defaultFocusHighlightEnabled = false
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
@@ -95,6 +102,7 @@ abstract class ScreenActivity : Activity() {
             addJavascriptInterface(Bridge(this@ScreenActivity), "Bifrost")
         }
         setContentView(web)
+        web.requestFocus()
         // Las barras se quitan ya: si la otra pantalla se queda con el foco, a esta no le llega el aviso y saldrían encima.
         window.insetsControllerCompat()
         web.loadUrl("https://$HOST/assets/web/$page")
@@ -118,6 +126,10 @@ abstract class ScreenActivity : Activity() {
             insetsController?.apply { hide(WindowInsets.Type.systemBars()); systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE }
         } else decorView.systemUiVisibility = 0x1706
     }
+
+    /** El teclado de la pantalla está abierto. */
+    private fun typing() = if (android.os.Build.VERSION.SDK_INT >= 30) web.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == true
+        else getSystemService(android.view.inputmethod.InputMethodManager::class.java).isAcceptingText
 
     /** Una ventana que no admite el foco se puede seguir tocando. */
     fun yieldFocus(on: Boolean) { val f = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE; if (on) window.addFlags(f) else window.clearFlags(f) }

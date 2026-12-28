@@ -17,7 +17,7 @@ async function presence(id, activity) {
   const nonce = String(Date.now()); return exchange(rpc.s, 1, { cmd: 'SET_ACTIVITY', args: { pid: process.pid, activity }, nonce }, m => m.nonce === nonce);
 }
 async function net(q, r, url) {
-  let keys = {}; try { keys = JSON.parse(decodeURIComponent(q.headers['x-bifrost'] || '%7B%7D')); } catch {} const [, , service, ...rest] = url.pathname.split('/'), path = rest.join('/'), head = { 'user-agent': 'Klak/1.1' }; let to, body;
+  let keys = {}; try { keys = JSON.parse(decodeURIComponent(q.headers['x-bifrost'] || '%7B%7D')); } catch {} const [, , service, ...rest] = url.pathname.split('/'), path = rest.join('/'), head = { 'user-agent': 'Klak/1.1.1' }; let to, body;
   // La cabecera propia impide que otra web abierta en el navegador use este servicio.
   if (service === 'presence') { if (q.method !== 'POST' || !q.headers['x-bifrost']) throw 403; const c = []; for await (const x of q) c.push(x); const b = JSON.parse(Buffer.concat(c)), [s, t] = await presence(String(b.app), b.activity); r.writeHead(s, { 'content-type': 'text/plain; charset=utf-8' }); return r.end(t); }
   if (service === 'img') { to = new URL(url.searchParams.get('u')); if (to.protocol !== 'https:' || !IMG.test(to.hostname)) throw 400; }
