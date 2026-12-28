@@ -18,7 +18,7 @@ Built for the AYN Thor. It also runs on single-screen handhelds and phones, from
 - **35 consoles modelled in 3D**, with their colours, regions and special editions. When you open a game, the cartridge or disc goes into its console the way it does in real life.
 - **Cartridge or box, you choose.** Spin them with your finger or the right stick, open the box, read the manual.
 - **29 themes**, light and dark, each with its own menu, background and sounds, and a shop with 12 more. Change the colour, the font and the home layout, or [make your own theme](web/themes/GUIDE.md).
-- **A shelf you can decorate** with controllers, consoles, stickers and photos.
+- **A shelf you can decorate** with controllers, consoles, stickers and photos: tap a slot and pick, or drag things into place.
 - **An in-game pause menu**: continue, take a screenshot, save and load states (RetroArch), or go back home and leave the game waiting.
 - **RetroAchievements**, “Playing…” on your Discord profile, and covers from SteamGridDB or ScreenScraper if you connect your accounts.
 - **Surprise me**, a roulette for when you can't decide.
@@ -27,18 +27,20 @@ Built for the AYN Thor. It also runs on single-screen handhelds and phones, from
 
 ![Cartridges on the top screen and the library on the bottom one](docs/cartridges.webp)
 
-![A glass cabinet with cartridges, a controller and a console](docs/shelf.webp)
+![Decorating the shelf: the result on the top screen, the editor on the bottom one](docs/shelf.webp)
 
 ## Themes
 
-![Eight of the themes: Aero, Line 3, Aquarium, Treasure map, Terminal, Neon rain, Chrome tape and Tile](docs/themes.webp)
+![Eight of the themes, from Aero to the ones inspired by each console’s menu](docs/themes.webp)
 
 ## Install
 
-1. On your device, download `Klak-1.0.apk` from [Releases](https://github.com/ruth-mrs/klak/releases/latest) and open it. Android will ask for permission to install apps from that source.
+1. On your device, download `Klak-1.1.apk` from [Releases](https://github.com/ruth-mrs/klak/releases/latest) and open it. Android will ask for permission to install apps from that source.
 2. The welcome guide asks for your games folder: the one with a subfolder per console (`snes`, `gba`, `ps2`…), as in ES-DE.
 3. In **Settings › Emulators**, check which emulator opens each console. Klak picks one you already have.
 4. If you like it, set it as your home screen in Android's settings.
+
+Klak needs Android 8 and Android System WebView 105 or later. The AYN Thor's own (109) works fine.
 
 Klak doesn't include games, BIOS files or emulators. It opens your files with the emulators you install.
 
@@ -106,12 +108,12 @@ The code comments are in Spanish.
 
 ## Help out
 
-This is the first public release. If something breaks, [open an issue](https://github.com/ruth-mrs/klak/issues) with your device, your Android version and what you were doing. Translation fixes and new themes are very welcome.
+If something breaks, [open an issue](https://github.com/ruth-mrs/klak/issues) with your device, your Android version and what you were doing. Translation fixes and new themes are very welcome.
 
 ## Licence and legal notice
 
 Klak is free software under the [GNU GPL 3.0](LICENSE), with no warranty. The third-party pieces it uses, and their licences, are in [`licenses/`](licenses/).
 
-Klak is a fan project. It isn't affiliated with, sponsored or approved by Nintendo, Sony, Sega, Microsoft, Atari, SNK, NEC, Bandai, VTech, AYN or any other company. Console, game and service names are trademarks of their owners and are only used to say what the app works with. The games and covers shown in the video belong to their owners; they aren't part of Klak or of this repository. Read the [full notice](web/legal/notice.md).
+Klak is a fan project. It isn't affiliated with, sponsored or approved by Nintendo, Sony, Sega, Microsoft, Atari, SNK, NEC, Bandai, VTech, AYN or any other company. Console, game and service names and logos are trademarks of their owners and are only used to identify each console and say what the app works with. The games and covers shown in the video belong to their owners; they aren't part of Klak or of this repository. Read the [full notice](web/legal/notice.md).
 
 If you hold rights to something shown here and want it changed or removed, [open an issue](https://github.com/ruth-mrs/klak/issues).

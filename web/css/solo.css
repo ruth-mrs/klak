@@ -3,7 +3,9 @@ html.t.solo{font-size:max(11px,min(calc(var(--ah)/27),calc(var(--aw)/32)))} html
 /* El texto del panel nunca baja de un tamaño que se lea en un móvil. Los menús dibujados a medida sí se encogen enteros. */
 html.b.solo{font-size:calc(max(12px,min(100vh/33.75,100vw/38.75))*var(--txt,1))} html.b.solo[data-casa=fija]{font-size:min(100vh/33.75,100vw/38.75)}
 html.b.solo:not(.plena),html.b.solo:not(.plena) body{background:transparent} html.b.solo:not(.plena):not([data-skin]) #wall,html.b.solo:not(.plena)[data-skin=""] #wall{display:none}
-#ampliar{display:none} .solo #ampliar{display:grid;place-items:center;position:absolute;right:.9rem;top:3.3rem;width:2.7rem;height:2.7rem;border-radius:50%;background:color-mix(in srgb,var(--base) 55%,transparent);color:var(--ink);z-index:3} .solo #ampliar .ic{width:1.3rem;height:1.3rem} .leyendo #ampliar,.launching #ampliar{display:none}
+/* Al lanzar, los juegos se desvanecen en su sitio; luego el panel, con el mismo fondo, ocupa toda la pantalla */
+.t.solo .launching #stage{opacity:0;transition:opacity .2s}
+#ampliar{display:none} .solo #ampliar{display:grid;place-items:center;position:absolute;right:.9rem;top:3.3rem;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--base-55);color:var(--ink);z-index:3} .solo #ampliar .ic{width:1.3rem;height:1.3rem} .leyendo #ampliar,.launching #ampliar{display:none}
 .tapada :is(body>header,#info,#hints,#halo,#ampliar,#libro){visibility:hidden}
 /* Sin mando no hacen falta las ayudas de los botones */
 .solo[data-mando=false] .lr,.solo[data-mando=false] #hints{display:none} .solo[data-mando=false] :is([data-view=carrusel],[data-view=consola],[data-view=caja]) #info{bottom:1.3rem} .solo[data-mando=false] .nave button:not(.cur){padding:0 .9rem}

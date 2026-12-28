@@ -1,4 +1,4 @@
-import { cabe } from './rotulos.js';
+import { nintendo } from './marks.js';
 import * as T from '../vendor/three/three.module.js';
 import { mkCanvas } from './art.js';
 import { gpu, maps, apagaGpu } from './relieve.js';
@@ -107,8 +107,8 @@ class Relief {
   tri(x, y, w, h, d) { const g = this.g; g.fillStyle = this.lv(d); g.beginPath(); g.moveTo(x - w / 2, -y - h / 2); g.lineTo(x + w / 2, -y - h / 2); g.lineTo(x, -y + h / 2); g.fill(); return this; }
   shape(s, d, stroke) { const g = this.g; g.beginPath(); s.getPoints(16).forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p.x, -p.y)); g.closePath(); if (stroke) { g.strokeStyle = this.lv(d); g.lineWidth = stroke; g.stroke(); } else { g.fillStyle = this.lv(d); g.fill(); } return this; }
   grad(s, x0, y0, x1, y1, d0, d1) { const g = this.g, q = g.createLinearGradient(x0, -y0, x1, -y1); q.addColorStop(0, this.lv(d0)); q.addColorStop(1, this.lv(d1)); g.beginPath(); s.getPoints(16).forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p.x, -p.y)); g.closePath(); g.fillStyle = q; g.fill(); return this; }
-  text(t, x, y, s, d, { font = 'Arimo', weight = 700, w, align = 'center', skew = 0, stroke = 0 } = {}) { const g = this.g; if (!cabe(t)) return this; g.save(); g.translate(x, -y); if (skew) g.transform(1, 0, skew, 1, 0, 0); g.font = `${weight} ${s}px "${font}",sans-serif`; const m = g.measureText(t).width; if (w) g.scale(w / m, 1); g.textAlign = align; g.textBaseline = 'middle'; g.fillStyle = g.strokeStyle = this.lv(d); g.fillText(t, 0, s * .04); if (stroke) { g.lineWidth = stroke; g.strokeText(t, 0, s * .04); } g.restore(); return this; }
-  oval() { return this; }
+  text(t, x, y, s, d, { font = 'Arimo', weight = 700, w, align = 'center', skew = 0, stroke = 0 } = {}) { const g = this.g; if (t === 'Nintendo' && font[0] === 'M') { nintendo(g, x, -y, s, this.lv(d), { w, align }); return this; } g.save(); g.translate(x, -y); if (skew) g.transform(1, 0, skew, 1, 0, 0); g.font = `${weight} ${s}px "${font}",sans-serif`; const m = g.measureText(t).width; if (w) g.scale(w / m, 1); g.textAlign = align; g.textBaseline = 'middle'; g.fillStyle = g.strokeStyle = this.lv(d); g.fillText(t, 0, s * .04); if (stroke) { g.lineWidth = stroke; g.strokeText(t, 0, s * .04); } g.restore(); return this; }
+  oval(x, y, w, d, lo = 0) { const h = w * .235; return this.ring(x, y, w, h, h / 2, w * .028, d).text('Nintendo', x, y, h * .74, d, { font: 'M PLUS Rounded 1c', weight: 800, w: w * .74 }); }
   shade(s, t, a) { const g = this.g, c = this.sh ||= mkCanvas(this.c.width, this.c.height), q = c.getContext('2d'); if (!this.shOn) { q.fillStyle = '#fff'; q.fillRect(0, 0, c.width, c.height); this.shOn = true; } const P = s.getPoints(24), path = () => { q.beginPath(); P.forEach((p, i) => q[i ? 'lineTo' : 'moveTo'](p.x, -p.y)); }; q.save(); q.setTransform(g.getTransform()); path(); q.closePath(); q.clip(); q.filter = `blur(${t * this.k * .3}px)`; q.strokeStyle = `rgba(0,0,0,${a})`; q.lineWidth = t; q.beginPath(); P.slice(1).forEach((p, i) => q[i ? 'lineTo' : 'moveTo'](p.x, -p.y)); q.stroke(); q.restore(); return this; }
   dibujo(f, d) { this.g.save(); f(this.g, this.lv(d)); this.g.restore(); return this; }
   dimple(x, y, r, d) { const g = this.g, q = g.createRadialGradient(x, -y, 0, x, -y, r); q.addColorStop(0, this.lv(d)); q.addColorStop(.7, this.lv(d * .8)); q.addColorStop(1, this.lv(0)); g.fillStyle = q; g.beginPath(); g.arc(x, -y, r, 0, PI * 2); g.fill(); return this; }
@@ -162,7 +162,7 @@ export const MOULDS = {
       label: { ...ribbon(56, 17, -24.2, 65.78, z1 + .05, .75, 11), r: 1.5 },
       relief: {
         front: r => r.box(17, 26, 57.6, 101.6, 1.6, -.4).ring(X, -60.5, 26.2, 11.4, .4, .5, -.4).tri(-1, -36.2, 10.4, 8.4, -.4).dimple(0, 2, 2.2, -.5),
-        back: r => r.box(.6, -14.2, 83.4, 35.4, 1.2, -.35).box(.6, -50, 53, 16.4, 1, -.45).text('', .6, -46.8, 5.4, -.08, { font: 'M PLUS Rounded 1c', weight: 800, w: 24 }).text('', .6, -53.4, 2.7, -.1, { w: 34 }).line(-60, -42.4, 60, -42.4, .4, -.2),
+        back: r => r.box(.6, -14.2, 83.4, 35.4, 1.2, -.35).box(.6, -50, 53, 16.4, 1, -.45).text('Nintendo', .6, -46.8, 5.4, -.08, { font: 'M PLUS Rounded 1c', weight: 800, w: 24 }).text('PAT. PEND.  MADE IN JAPAN', .6, -53.4, 2.7, -.1, { w: 34 }).line(-60, -42.4, 60, -42.4, .4, -.2),
       },
       back: { x: .6, y: -14.2, w: 82, h: 34, r: 1, kind: 'nes' },
       screws: [[-.8, 8.5], [54, -34.3], [-54, -34.3]].map(([x, y]) => ({ x, y, r: 2.7, z: -z1, s: -1, kind: 'gamebit' })), pins: { w: 98, d: 10.6, n: 36, in: 88 },
@@ -178,7 +178,7 @@ export const MOULDS = {
       label: flat(rr(0, 19.4, 112, 38.8, 4), z1 + .05, 112, 38.8, 4),
       relief: {
         front: r => { for (const s of [-1, 1]) r.line(s * 46.2, -46, s * 46.2, 0, .55, -.55).line(s * 46.2, 38, s * 46.2, 46, .55, -.55); r.box(0, 19.4, 113.2, 39.2, 4.6, -.35).box(0, -14.2, 78, 8.8, 4.35, 0); for (let i = 0; i < 6; i++) r.line(-35.6, -17.2 + i * 1.2, 35.6, -17.2 + i * 1.2, .5, -.4); r.box(0, -14.2, 27.5, 8.8, 0, .22); for (let i = 0; i < 6; i++) r.line(-13.3, -17.2 + i * 1.2, 13.3, -17.2 + i * 1.2, .5, -.12); },
-        back: r => { for (const s of [-1, 1]) r.line(s * 46.2, -46, s * 46.2, 46, .55, -.5); r.box(0, 2, 88, 44, 2.4, -.4).oval(0, 16, 34, -.02).text('', 0, 7.4, 3, -.08, { w: 72 }); ['', '', 'DO NOT TOUCH THE CONNECTOR OR EXPOSE TO WATER.', 'KEEP AWAY FROM EXTREME TEMPERATURES.'].forEach((t, i) => r.text(t, 0, 1.6 - i * 4.4, 2.3, -.14, { w: i < 2 ? 52 : 74 })); },
+        back: r => { for (const s of [-1, 1]) r.line(s * 46.2, -46, s * 46.2, 46, .55, -.5); r.box(0, 2, 88, 44, 2.4, -.4).oval(0, 16, 34, -.02).text('SUPER NINTENDO ENTERTAINMENT SYSTEM', 0, 7.4, 3, -.08, { w: 72 }); ['MODEL NO. SNSP-006   GAME PAK', 'PAT. PEND.   MADE IN JAPAN', 'DO NOT TOUCH THE CONNECTOR OR EXPOSE TO WATER.', 'KEEP AWAY FROM EXTREME TEMPERATURES.'].forEach((t, i) => r.text(t, 0, 1.6 - i * 4.4, 2.3, -.14, { w: i < 2 ? 52 : 74 })); },
       },
       screws: [-1, 1].map(s => ({ x: s * 57, y: -36, r: 2.6, z: z1 - 2.6, s: 1 })), pins: { w: 92, d: 11, n: 31, in: 84 },
     });
@@ -221,8 +221,8 @@ export const MOULDS = {
     return assemble({
       size, lofts: [loft({ shape, z0: -z1, z1, bf: .4, bb: .55, nf: 3, size, seg: 5, backHoles: [{ shape: circle(0, -16, 2.1), depth: 1 }] })], grain: .011, label: flat(rr(-.3, -5.3, 43.6, 38.3, 2), z1 + .04, 43.6, 38.3, 2),
       relief: {
-        front: r => { for (const y of Y) r.line(-29, y, -25.6, y, .8, -.55).line(20.6, y, 29, y, .8, -.55); r.box(-2.5, 22.8, 45, 11.6, 5.8, -.5).text('', -11.6, 22.6, 4, -.14, { font: 'M PLUS Rounded 1c', weight: 800, w: 14.6 }).text('', 7, 22.9, 5.3, -.14, { font: 'Cabin', weight: 'italic 700', w: 20.6 }).text('TM', 18.6, 21.4, 1.3, -.2); r.box(-.3, -5.3, 44.6, 39.3, 2.4, -.3).tri(-.3, -28.4, 8.6, 4.3, -.32); },
-        back: r => { r.dimple(0, -.4, 1.9, -.6); for (const s of [-1, 1]) r.box(s * 16.6, 5.6, 5.6, 54.6, 0, -.14); r.line(-29, -21.8, 29, -21.8, .45, -.3).text('', 0, 28.6, 2.7, .24, { font: 'M PLUS Rounded 1c', weight: 800, w: 11 }).text('', 0, 25.6, 1.7, .22, { w: 13.6 }).text('', 0, 23.2, 1.5, .22, { w: 8.6 }); },
+        front: r => { for (const y of Y) r.line(-29, y, -25.6, y, .8, -.55).line(20.6, y, 29, y, .8, -.55); r.box(-2.5, 22.8, 45, 11.6, 5.8, -.5).text('Nintendo', -11.6, 22.6, 4, -.14, { font: 'M PLUS Rounded 1c', weight: 800, w: 14.6 }).text('GAME BOY', 7, 22.9, 5.3, -.14, { font: 'Cabin', weight: 'italic 700', w: 20.6 }).text('TM', 18.6, 21.4, 1.3, -.2); r.box(-.3, -5.3, 44.6, 39.3, 2.4, -.3).tri(-.3, -28.4, 8.6, 4.3, -.32); },
+        back: r => { r.dimple(0, -.4, 1.9, -.6); for (const s of [-1, 1]) r.box(s * 16.6, 5.6, 5.6, 54.6, 0, -.14); r.line(-29, -21.8, 29, -21.8, .45, -.3).text('Nintendo', 0, 28.6, 2.7, .24, { font: 'M PLUS Rounded 1c', weight: 800, w: 11 }).text('MADE IN JAPAN', 0, 25.6, 1.7, .22, { w: 13.6 }).text('PAT. PEND.', 0, 23.2, 1.5, .22, { w: 8.6 }); },
       },
       screws: [{ x: 0, y: -16, r: 2, z: -z1 + 1, s: -1 }], pins: { w: 48, d: 3.8, n: 32, in: 44 },
     });
@@ -234,8 +234,8 @@ export const MOULDS = {
     return assemble({
       size, lofts: [loft({ shape, z0: -z1, z1, bf: .7, bb: .7, size, seg: 7, backHoles: [{ shape: circle(0, -10, 2.1), depth: 1 }] })], grain: .004, label: flat(rr(0, -7.8, 43.3, 38, 2), z1 + .04, 43.3, 38, 2),
       relief: {
-        front: r => { r.shape(hump, -.35, 1).grad(hump, 0, 30, 0, 13.4, .75, .05).text('', -8.6, 24.2, 5, .86, { font: 'Cabin', weight: 'italic 700', w: 19 }).text('COLOR', 10.8, 24.2, 5, .86, { font: 'Cabin', weight: 'italic 700', w: 14.4 }).line(-17, 18.9, 17, 18.9, .3, -.12).line(-17, 17.4, 17, 17.4, .3, -.12); r.box(0, -7.8, 44.4, 38.8, 2.4, -.22).tri(0, -29.4, 6, 3, -.25); },
-        back: r => { r.oval(0, 24, 20, .3).text('', 0, 17.6, 2, .26, { w: 9 }).text('', 0, 14.6, 1.7, .24, { w: 13.6 }).line(-29, -21.8, 29, -21.8, .4, -.25).dimple(0, 3, 1.8, -.5); },
+        front: r => { r.shape(hump, -.35, 1).grad(hump, 0, 30, 0, 13.4, .75, .05).text('GAME BOY', -8.6, 24.2, 5, .86, { font: 'Cabin', weight: 'italic 700', w: 19 }).text('COLOR', 10.8, 24.2, 5, .86, { font: 'Cabin', weight: 'italic 700', w: 14.4 }).line(-17, 18.9, 17, 18.9, .3, -.12).line(-17, 17.4, 17, 17.4, .3, -.12); r.box(0, -7.8, 44.4, 38.8, 2.4, -.22).tri(0, -29.4, 6, 3, -.25); },
+        back: r => { r.oval(0, 24, 20, .3).text('CGB-A00', 0, 17.6, 2, .26, { w: 9 }).text('MADE IN JAPAN', 0, 14.6, 1.7, .24, { w: 13.6 }).line(-29, -21.8, 29, -21.8, .4, -.25).dimple(0, 3, 1.8, -.5); },
       },
       screws: [{ x: 0, y: -10, r: 2, z: -z1 + 1, s: -1 }], pins: { w: 48, d: 3.8, n: 32, in: 44 },
     });
@@ -248,8 +248,8 @@ export const MOULDS = {
     return assemble({
       size, lofts: [loft({ shape: shape(false), z0: -.5, z1, bf: .7, bb: .15, size, seg: 7, holes: [{ shape: moon, depth: 1.5, ramp: [9.9, 15.7] }] }), loft({ shape: shape(true), z0: -z1, z1: -.4, bf: .15, bb: .7, size, seg: 7, backHoles: [{ shape: circle(0, 13, 1.9), depth: .9 }] })], grain: .046, label: flat(rr(0, -2.2, 43.2, 22.2, 1.8), z1 + .04, 43.2, 22.2, 1.8),
       relief: {
-        front: r => r.text('', 0, 12.1, 2.6, .26, { font: 'Cabin', weight: 'italic 700', w: 26 }).shade(moon, 2.8, .62).box(0, -2.2, 44.6, 23.6, 2.3, -.34).tri(0, -14.95, 10.4, 1.7, -.3),
-        back: r => r.oval(0, 6.6, 15, .28).text('', 0, 2.2, 1.7, .24, { w: 7.4 }).text('', 0, -.2, 1.6, .24, { w: 12.4 }).line(-28, -8.6, 28, -8.6, .4, -.3).dimple(0, -4.4, 1.6, -.5),
+        front: r => r.text('GAME BOY ADVANCE', 0, 12.1, 2.6, .26, { font: 'Cabin', weight: 'italic 700', w: 26 }).shade(moon, 2.8, .62).box(0, -2.2, 44.6, 23.6, 2.3, -.34).tri(0, -14.95, 10.4, 1.7, -.3),
+        back: r => r.oval(0, 6.6, 15, .28).text('AGB-002', 0, 2.2, 1.7, .24, { w: 7.4 }).text('MADE IN JAPAN', 0, -.2, 1.6, .24, { w: 12.4 }).line(-28, -8.6, 28, -8.6, .4, -.3).dimple(0, -4.4, 1.6, -.5),
       },
       screws: [{ x: 0, y: 13, r: 1.8, z: -z1 + .9, s: -1, kind: 'tri', metal: 'steel' }], pins: { w: 47, d: 4, n: 32, in: 44 },
     });
@@ -261,7 +261,7 @@ export const MOULDS = {
     return assemble({
       size, lofts: [], grain: .007, solids: [prism(sec(true), -27.4, 35.5, 2.2, 5), prism(sec(false), -35.5, -25.9, .5, 2)], patches: [{ side: 'back', geo: uv(plate, true) }],
       label: { ...ribbon(74.4, 0, -25.4, 35.58, 8.65, 2.2, 5.8), r: 2 },
-      relief: { back: r => { r.box(0, 2, 82, 48, 1.4, 0).box(0, 2, 78, 44, 1.6, -.5).text('', 0, 13.4, 12.6, -.05, { font: 'M PLUS Rounded 1c', weight: 800, w: 34, stroke: .5 }).text('', 0, 13.4, 12.6, -.3, { font: 'M PLUS Rounded 1c', weight: 500, w: 33 }); ['', '', 'KEEP AWAY FROM HEAT, WATER AND DUST.', ''].forEach((t, i) => r.text(t, 0, 2 - i * 4.6, i ? 2.3 : 3.2, -.2, { w: [44, 66, 52, 20][i] })); } },
+      relief: { back: r => { r.box(0, 2, 82, 48, 1.4, 0).box(0, 2, 78, 44, 1.6, -.5).text('SEGA', 0, 13.4, 12.6, -.05, { font: 'M PLUS Rounded 1c', weight: 800, w: 34, stroke: .5 }).text('SEGA', 0, 13.4, 12.6, -.3, { font: 'M PLUS Rounded 1c', weight: 500, w: 33 }); ['MEGA DRIVE CARTRIDGE', 'FOR USE WITH THE SEGA MEGA DRIVE SYSTEM ONLY.', 'KEEP AWAY FROM HEAT, WATER AND DUST.', 'MADE IN JAPAN'].forEach((t, i) => r.text(t, 0, 2 - i * 4.6, i ? 2.3 : 3.2, -.2, { w: [44, 66, 52, 20][i] })); } },
       extra: { dark: [new T.BoxGeometry(2.4, 4.6, 5).translate(-51, -21, 0)] },
       screws: [-1, 1].map(s => ({ x: s * 45, y: -8, r: 2.4, z: -z1 - .02, s: -1 })), pins: { w: 84, d: 9, n: 32, in: 78 },
     });
@@ -275,7 +275,7 @@ function card(tab) {
   const step = (r, s, y) => { const X = 16.1; r.line(s * x, y, s * X, y, .3, -.3); if (s > 0) r.line(X, y, X, -17.5, .3, -.3); else { const p = [[-X, y], [-X, -14.9], [-15.75, -16], [-15, -16.8], [-13.9, -17.15]]; for (let i = 1; i < p.length; i++) r.line(...p[i - 1], ...p[i], .3, -.3); } };
   return Object.assign(assemble({
     size, lofts: [front, back], grain: .008, inner: true, solids: rep(n + 1, i => slab(rr(-w / 2 + i * w / n, y0, .5, 9.2, .05), -z1 + .05, -z1 + 1, .04, 1)), label: flat(tag(0), z1 + .03, R - l, t - b, .9),
-    relief: { front: r => { r.shape(tag(e), -.22); step(r, -1, tab ? -12.4 : -13.2); step(r, 1, tab ? -12.4 : -14.9); if (!tab) r.tri(0, -15.75, 4, 1.4, -.25); }, back: r => { r.ring(0, 5.2, 25.7, 20.4, 1, .25, tab ? .05 : .1).oval(0, tab ? 9.4 : 8.3, 14.8, .24).text(tab ? '' : '', -5.6, tab ? 5.1 : 4.1, 2.3, .22, { w: 8.6 }).text('', 5.5, tab ? 5.1 : 4.1, 2.3, .22, { w: 10.7 }); } },
+    relief: { front: r => { r.shape(tag(e), -.22); step(r, -1, tab ? -12.4 : -13.2); step(r, 1, tab ? -12.4 : -14.9); if (!tab) r.tri(0, -15.75, 4, 1.4, -.25); }, back: r => { r.ring(0, 5.2, 25.7, 20.4, 1, .25, tab ? .05 : .1).oval(0, tab ? 9.4 : 8.3, 14.8, .24).text(tab ? 'CTR-005' : 'NTR-005', -5.6, tab ? 5.1 : 4.1, 2.3, .22, { w: 8.6 }).text('PAT. PEND.', 5.5, tab ? 5.1 : 4.1, 2.3, .22, { w: 10.7 }); } },
     back: { y: tab ? .7 : 0, w: 17.4, h: 2.6, r: .2, kind: 'codigo' }, extra: { gold: rep(n, i => new T.BoxGeometry(w / n - .52, 6.4, .1).translate(-w / 2 + (i + .5) * w / n, -12.6, -z1 + .86)) },
   }), { span: [-x, tab ? 35 : 33] });
 }
@@ -296,7 +296,7 @@ const nx = two => () => {
   const size = [21, 31, 3.3], z1 = 1.65, n = 5, w = 15.6, edge = poly([[-10.5, -15.5, 2.3], [10.5, -15.5, 2.3], [10.5, 15.5, 2.3], [-10.5, 15.5, 2.3]]), tag = k => rr(0, .75, 17.7 + k * 2, 24 + k * 2, 1 + k);
   const body = loft({ shape: edge, z0: -z1, z1, bf: .45, bb: .4, nf: 3, size, seg: 6, backHoles: rep(n, i => hole(-w / 2 + (i + .5) * w / n, -6.2, w / n - .7, 15.6, .3, .55)) });
   return assemble({ size, lofts: [body], grain: .006, inner: false, label: flat(tag(0), z1 + .02, 17.7, 24, 1),
-    relief: { front: r => { r.shape(tag(.3), -.14).box(0, 13.75, 8.4, .75, .2, -.3).tri(0, -13.55, 3.3, 1.2, -.12); }, back: r => { r.text('', 0, 11.6, 1.7, .07, { font: 'M PLUS Rounded 1c', weight: 800, w: 8 }).text(two ? '' : '', 0, 9, 1.2, .07, { w: 5.4 }); } },
+    relief: { front: r => { r.shape(tag(.3), -.14).box(0, 13.75, 8.4, .75, .2, -.3).tri(0, -13.55, 3.3, 1.2, -.12); }, back: r => { r.text('Nintendo', 0, 11.6, 1.7, .07, { font: 'M PLUS Rounded 1c', weight: 800, w: 8 }).text(two ? 'BEE-008' : 'HAC-008', 0, 9, 1.2, .07, { w: 5.4 }); } },
     back: { y: 5.4, w: 13, h: 2, r: .1, kind: 'codigo' }, extra: { gold: rep(n, i => new T.BoxGeometry(w / n - .9, 14, .1).translate(-w / 2 + (i + .5) * w / n, -6.4, -z1 + .5)) } });
 };
 MOULDS.switch = nx(false); MOULDS.switch2 = nx(true);
@@ -305,14 +305,14 @@ MOULDS.psvita = () => {
   const size = [22, 30.8, 2.1], z1 = 1.05, n = 9, w = 15.2, shape = poly([[-8.5, -15.4, .3], [11, -15.4, .5], [11, 7.5, .1], [10.75, 7.3, .1], [10.75, 11.3, .1], [11, 11.1, .1], ...arco(-11, 11, 15.4, 2.1, .5), [-11, 11.1, .1], [-10.75, 11.3, .1], [-10.75, 7.3, .1], [-11, 7.5, .1], [-11, -11.6, .3]]), peg = panel(-8.75, 8.62, -10.8, 12.65, 1.45, .4);
   const body = loft({ shape, z0: -z1, z1, bf: .3, bb: .3, nf: 3, size, seg: 5, backHoles: rep(n, i => hole(-w / 2 + (i + .5) * w / n, -9.4, w / n - .5, 8, .25, .4)) });
   return assemble({ size, lofts: [body], grain: .006, inner: false, label: flat(peg, z1 + .02, 17.37, 23.45, .4),
-    relief: { front: r => r.shape(panel(-9.37, 9.2, -11.4, 13.4, 1.6, .7), -.16).tri(-.08, -12.95, 5.6, 1.7, -.18), back: r => r.text('PS VITA', 0, 8.6, 2.2, .06, { font: 'Cabin', weight: 700, w: 10 }).text('', 0, 5.6, 1.1, .06, { w: 7 }) },
+    relief: { front: r => r.shape(panel(-9.37, 9.2, -11.4, 13.4, 1.6, .7), -.16).tri(-.08, -12.95, 5.6, 1.7, -.18), back: r => r.text('PS VITA', 0, 8.6, 2.2, .06, { font: 'Cabin', weight: 700, w: 10 }).text('MADE IN JAPAN', 0, 5.6, 1.1, .06, { w: 7 }) },
     extra: { gold: rep(n, i => new T.BoxGeometry(w / n - .7, 7.4, .1).translate(-w / 2 + (i + .5) * w / n, -9.4, -z1 + .38)) } });
 };
 MOULDS.famicom = () => {
   const size = [108, 70, 17.5], z1 = 8.75, shape = poly([[-46, -35, .6], [46, -35, .6], [46, -26.4, .5], [54, -26.4, .8], [54, 33, 1.6], [52, 35, 1.6], [-52, 35, 1.6], [-54, 33, 1.6], [-54, -26.4, .8], [-46, -26.4, .5]]);
   const body = loft({ shape, z0: -z1, z1, bf: 1.8, bb: 1.2, size, seg: 10, backHoles: [hole(0, -1, 78, 40, 1, .7)] });
   return assemble({ size, lofts: [body], grain: .012, solids: rep(24, i => slab(rr(0, 0, .8, 10, .3), 0, 1.1, .3, 1).rotateY(PI / 2).translate(53.6, 22 - i * 1.7 + 6, 0)).slice(0, 0), label: flat(rr(0, 5.4, 92, 46.4, 1.6), z1 + .04, 92, 46.4, 1.6),
-    relief: { front: r => r.box(0, 5.4, 93, 47.4, 2, -.35).line(-54, -20.6, 54, -20.6, .5, -.3), back: r => r.text('', 0, 8, 6.4, .3, { font: 'M PLUS Rounded 1c', weight: 800, w: 34 }).text('', 0, -2, 3.4, .25, { w: 38 }).text('', 0, -9, 2.4, .22, { w: 22 }).line(-54, -20.6, 54, -20.6, .5, -.3) },
+    relief: { front: r => r.box(0, 5.4, 93, 47.4, 2, -.35).line(-54, -20.6, 54, -20.6, .5, -.3), back: r => r.text('Nintendo', 0, 8, 6.4, .3, { font: 'M PLUS Rounded 1c', weight: 800, w: 34 }).text('FAMILY COMPUTER', 0, -2, 3.4, .25, { w: 38 }).text('MADE IN JAPAN', 0, -9, 2.4, .22, { w: 22 }).line(-54, -20.6, 54, -20.6, .5, -.3) },
     pins: { w: 86, d: 9, n: 30, in: 76 } });
 };
 MOULDS.otro = () => {

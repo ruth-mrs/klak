@@ -1,39 +1,40 @@
 {
- "bifrost": 1,
- "id": "bolsillo-plateado",
- "name": "Bolsillo plateado",
- "description": "Pantalla de cristal líquido en grises y carcasa de aluminio. Muy sobrio.",
- "tags": [
-  "gris",
-  "claro",
-  "portatil"
- ],
- "author": "Klak",
- "version": "1.0.0",
- "license": "CC BY 4.0",
- "colors": {
-  "base": "#c6cabf",
-  "accent": "#33382f",
-  "accent2": "#7d8577",
-  "text": "#1f231c",
-  "panel": "#d9dcd2"
- },
- "dark": false,
- "style": {
-  "panel": "marco",
-  "font": "pixel",
-  "radius": 3,
-  "blur": 0,
-  "focus": "relleno"
- },
- "wall": {
-  "type": "imagen",
-  "move": false,
-  "top": "arriba.svg",
-  "bottom": "abajo.svg"
- },
- "home": "menu",
- "sounds": {
-  "pack": "pixel"
- }
+  "bifrost": 1,
+  "id": "bolsillo-plateado",
+  "name": "Bolsillo plateado",
+  "description": "Pantalla de cristal líquido en grises y carcasa de aluminio. Muy sobrio.",
+  "tags": [
+    "nintendo",
+    "claro",
+    "portatil"
+  ],
+  "author": "Klak",
+  "version": "1.0.0",
+  "license": "CC BY 4.0",
+  "colors": {
+    "base": "#c6cabf",
+    "accent": "#33382f",
+    "accent2": "#7d8577",
+    "text": "#1f231c",
+    "panel": "#d9dcd2"
+  },
+  "dark": false,
+  "style": {
+    "skin": "gb",
+    "panel": "marco",
+    "font": "pixel",
+    "radius": 3,
+    "blur": 0,
+    "focus": "relleno"
+  },
+  "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+  },
+  "home": "menu",
+  "sounds": {
+    "pack": "pixel"
+  }
 }

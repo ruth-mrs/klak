@@ -3,7 +3,7 @@ import * as mk from './marks.js'; import * as mm from './marcas.js';
 import { PI, rep, plastic, gloss, dark, steel, circle, cut, poly, cruceta, RND, shape as simbolo } from './piezas.js';
 import { plana, disco, pildora, caja2, plancha, cojin, elipse3, dedo, cilindro, une, quita, corta, espejo, mueve, crece, gira3, malla, sobre, calca, altura } from './masa.js';
 
-export const C = { align: 'center' }, P2 = L => plana(poly(L)), cuerpo = (k, f, B, m, paso = 1) => k.mesh(malla(f, B, paso), m), doble = L => [...L, ...L.filter(p => p[0]).toReversed().map(([x, y, r]) => [-x, y, r])];
+export const C = { align: 'center' }, P2 = L => plana(poly(L)), cuerpo = (k, f, B, m, paso = 1) => k.mesh(malla(f, B, paso), m), doble = L => [...L, ...L.filter(p => p[0]).reverse().map(([x, y, r]) => [-x, y, r])];
 const torno = (k, P, m, x = 0, y = 0, z = 0, n = 44) => k.mesh(() => new T.LatheGeometry(P.map(p => new T.Vector2(...p)), n).rotateX(PI / 2), m, x, y, z);
 const casquete = (r, h, b, alto) => [[r, -4], ...rep(7, i => { const a = i / 6 * PI / 2; return [r - b + b * Math.cos(a), h - b + b * Math.sin(a)]; }), ...rep(7, i => { const t = (i + 1) / 7; return [(r - b) * (1 - t), h + alto * (1 - (1 - t) ** 2)]; })];
 export const boton = (k, f, x, y, r, m, { h = 2.2, b = .8, alto = .5, t, c = '#fff', s = r * 1.05, foso = .45, font = RND, pinta, recto } = {}) => sobre(k, f, x, y, () => {

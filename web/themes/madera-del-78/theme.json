@@ -1,38 +1,38 @@
 {
- "bifrost": 1,
- "id": "madera-del-78",
- "name": "Madera del 78",
- "description": "Panel de nogal, rendijas negras y franjas naranjas de los años setenta.",
- "tags": [
-  "madera",
-  "oscuro",
-  "retro"
- ],
- "author": "Klak",
- "version": "1.0.0",
- "license": "CC BY 4.0",
- "colors": {
-  "base": "#1d130c",
-  "accent": "#f08a24",
-  "accent2": "#c8402a",
-  "text": "#fdf1e2",
-  "panel": "#2c1d12"
- },
- "dark": true,
- "style": {
-  "panel": "relieve",
-  "font": "redonda",
-  "radius": 10,
-  "focus": "borde"
- },
- "wall": {
-  "type": "imagen",
-  "move": false,
-  "top": "arriba.svg",
-  "bottom": "abajo.svg"
- },
- "home": "tablero",
- "sounds": {
-  "pack": "madera"
- }
+  "bifrost": 1,
+  "id": "madera-del-78",
+  "name": "Madera del 78",
+  "description": "Panel de nogal, rendijas negras y franjas naranjas de los primeros cartuchos.",
+  "tags": [
+    "atari",
+    "oscuro",
+    "retro"
+  ],
+  "author": "Klak",
+  "version": "1.0.0",
+  "license": "CC BY 4.0",
+  "colors": {
+    "base": "#1d130c",
+    "accent": "#f08a24",
+    "accent2": "#c8402a",
+    "text": "#fdf1e2",
+    "panel": "#2c1d12"
+  },
+  "dark": true,
+  "style": {
+    "panel": "relieve",
+    "font": "redonda",
+    "radius": 10,
+    "focus": "borde"
+  },
+  "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+  },
+  "home": "tablero",
+  "sounds": {
+    "pack": "madera"
+  }
 }

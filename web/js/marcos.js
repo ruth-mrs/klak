@@ -1,15 +1,17 @@
-const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-const bobina = x => `<svg class="bobina ${x}" viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#2c1f18"/>${rep(9, i => `<circle cx="150" cy="150" r="${142 - i * 7}" fill="none" stroke="#ffffff0d" stroke-width="1.500"/>`)}<g class="giro"><circle cx="150" cy="150" r="76" fill="#d8dadf"/><circle cx="150" cy="150" r="76" fill="none" stroke="#8d929c" stroke-width="3"/>${[0, 120, 240].map(a => `<path d="M150 150L132 84h36z" fill="#23262d" transform="rotate(${a} 150 150)"/>`).join('')}<circle cx="150" cy="150" r="22" fill="#f4f5f7" stroke="#8d929c" stroke-width="2"/><circle cx="150" cy="150" r="9" fill="#23262d"/></g></svg>`;
+import { $t, $n, LOC, bajo } from './idioma.js';
+import { marca, marcas } from './dibujos.js';
+const dia = o => new Date().toLocaleDateString(LOC, o).replace(/[.,]/g, ''), hora = () => new Date().toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
+function relojDS() {
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), cells = Array.from({ length: Math.ceil((first + n) / 7) * 7 }, (_, i) => i - first + 1);
+  return `<div class="dsReloj"><svg viewBox="0 0 200 200" shape-rendering="crispEdges"><rect x="6" y="6" width="188" height="188" fill="#fff" stroke="#565b68" stroke-width="6"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${i % 3 ? 96 : 93}" y="20" width="${i % 3 ? 8 : 14}" height="${i % 3 ? 8 : 14}" fill="${i % 3 ? '#8f95a3' : '#3c4150'}" transform="rotate(${i * 30} 100 100)"/>`).join('')}<rect x="94" y="52" width="12" height="54" fill="#3c4150" transform="rotate(${d.getHours() % 12 * 30 + d.getMinutes() / 2} 100 100)"/><rect x="96" y="30" width="8" height="76" fill="var(--accent)" transform="rotate(${d.getMinutes() * 6} 100 100)"/><rect x="92" y="92" width="16" height="16" fill="#3c4150"/></svg><b>${hora()}</b></div>
+  <div class="dsCal"><h3>${dia({ month: 'long' })} ${y}</h3><div>${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((x, i) => `<b class="${i === 5 ? 'sa' : i === 6 ? 'do' : ''}">${x}</b>`).join('')}${cells.map((c, i) => `<span class="${i % 7 === 5 ? 'sa' : i % 7 === 6 ? 'do' : ''} ${c === d.getDate() ? 'hoy' : ''}">${c > 0 && c <= n ? c : ''}</span>`).join('')}</div></div>`;
+}
 const M = {
-  cinta: () => `${bobina('iz')}${bobina('de')}<i class="cintaT"></i><div class="vuT">${rep(2, () => `<i>${rep(14, k => `<u style="--k:${k}"></u>`)}</i>`)}</div>`,
-  estuche: () => '<i class="cremT"></i><i class="costura"></i>',
-  dial: () => `<i class="cajaR"></i><i class="fmT">${[88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108].map(x => `<u>${x}</u>`).join('')}</i>`,
-  billetes: () => `<i class="dient iz"></i><i class="dient de"></i>`,
-  mapa: () => `<i class="borde"></i><svg class="rosaT" viewBox="-52 -52 104 104"><circle r="40" fill="#f3e2b8" stroke="#5b3517" stroke-width="2"/><circle r="33" fill="none" stroke="#5b3517" stroke-width="1" stroke-dasharray="2 4"/><path d="M0-50l9 41 41 9-41 9-9 41-9-41-41-9 41-9z" fill="#d9b26f" stroke="#5b3517" stroke-width="2"/><path d="M0-50l9 41L0 0zM50 0L9 9 0 0zM0 50l-9-41L0 0zM-50 0l41-9L0 0z" fill="#a03322"/></svg>`,
-  salon: () => `<div class="bombillas">${rep(34, i => `<u style="--k:${i % 4}"></u>`)}</div><i class="tuboN a"></i><i class="tuboN b"></i>`,
-  terminal: () => '<i class="esqT"></i><i class="lineasT"></i>',
-  cajon: () => '<i class="tablaT"><u></u></i>',
-  mosaico: () => `<svg class="fT a" viewBox="0 0 200 200"><path d="M0 0h200A200 200 0 0 1 0 200z" fill="#ff5a36"/><path d="M0 0h100A100 100 0 0 1 0 100z" fill="#ffc83d"/></svg><svg class="fT b" viewBox="0 0 200 200"><path d="M200 200H0L200 0z" fill="#1f3bd1"/><circle cx="142" cy="142" r="34" fill="#f49ac1"/></svg><svg class="fT c" viewBox="0 0 200 60">${rep(4, i => `<circle cx="${30 + i * 46}" cy="30" r="16" fill="#0e8f6e"/>`)}</svg>`,
-  metro: () => '<i class="viaT"><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i>',
+  gb: () => `<div class="bisel"><p><i></i><i></i><span>Dot matrix with stereo sound</span></p><em><u></u>Battery</em></div>`,
+  snes: () => `<div class="plast ar"></div><div class="plast ab">${marca('puntos', 160, 160)}</div>`, nes: () => `<div class="plast ar"></div><div class="plast ab">${marca('nin', 300, 80)}</div>`,
+  md: () => `<div class="logoT">${marca('md', 760, 160)}</div>`, dc: () => `<div class="tiraDC">${marca('dc', 110, 110)}<b>Dreamcast</b></div>`, n64: () => `<div class="logoT n">${marca('n64', 220, 220)}</div>`,
+  saturn: () => `<svg class="arcoS" viewBox="0 0 960 90" preserveAspectRatio="none"><defs><linearGradient id="mS1" x2="0" y2="1"><stop stop-color="#dfe3ec"/><stop offset=".5" stop-color="#8a90a0"/><stop offset="1" stop-color="#2b2f3b"/></linearGradient><linearGradient id="mS2" x2="0" y2="1"><stop stop-color="#7ffbff"/><stop offset=".45" stop-color="#19c9de"/><stop offset="1" stop-color="#0a6f95"/></linearGradient></defs><path d="M20 0h920q-20 66-190 74-270 12-540 0Q40 66 20 0z" fill="url(#mS1)"/><path d="M44 0h872q-20 54-176 61-260 11-520 0Q64 54 44 0z" fill="url(#mS2)" stroke="#083a50" stroke-width="3"/></svg>`,
+  wii: () => `<svg class="ondaW" viewBox="0 0 960 130" preserveAspectRatio="none"><path d="M0 20h230c60 0 60 30 130 30h240c70 0 70-30 130-30h230v110H0z" fill="#d9dde2"/><path d="M0 20h230c60 0 60 30 130 30h240c70 0 70-30 130-30h230" fill="none" stroke="var(--accent)" stroke-width="4"/></svg>`,
+  ds: s => s.idle ? relojDS() : '', psone: () => '',
 };
-let last = ''; export function marco(el, s) { const k = s.theme.skin, h = M[k]?.(s) || ''; if (k === last && !!h === !!el.innerHTML) return; last = k; el.innerHTML = h; el.className = 'm-' + k; }
+let last = ''; export function marco(el, s) { const k = s.theme.skin, h = M[k]?.(s) || '', key = k + (s.idle && k === 'ds' ? hora() : ''); document.body.classList.toggle('quieto', !!s.idle && k === 'ds' && !s.console); if (key === last && !!h === !!el.innerHTML) return; last = key; el.innerHTML = h; el.className = 'm-' + k; marcas(el); }

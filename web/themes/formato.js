@@ -1,7 +1,7 @@
 // Formato de los temas de Klak. Lo comparten la app y empaquetar.js, así que no usa nada del navegador.
 export const VERSION = 1;
 let $t = (k, ...a) => k.replace(/\{(\d)\}/g, (_, i) => a[i] ?? ''); export const enIdioma = f => { $t = f; }; // la app pasa aquí su traductor
-export const WALLS = { seda: 'Seda', foco: 'Foco', horizonte: 'Horizonte', franjas: 'Franjas', grano: 'Grano', liso: 'Liso', aurora: 'Aurora', olas: 'Olas', burbujas: 'Burbujas', aero: 'Aero', puntos: 'Puntos', rejilla: 'Rejilla', constelacion: 'Constelaciones', dunas: 'Dunas', lluvia: 'Lluvia', agua: 'Acuario', papel: 'Papel', azulejo: 'Azulejo', carta: 'Carta náutica', madera: 'Madera', tablas: 'Tablas', lona: 'Lona', metal: 'Metal', moqueta: 'Moqueta', barrido: 'Tubo', formas: 'Formas', plano: 'Cuadros finos', arte: 'Arte del juego', imagen: 'Imagen' };
+export const WALLS = { seda: 'Seda', foco: 'Foco', horizonte: 'Horizonte', franjas: 'Franjas', grano: 'Grano', liso: 'Liso', aurora: 'Aurora', olas: 'Olas', burbujas: 'Burbujas', aero: 'Aero', puntos: 'Puntos', rejilla: 'Rejilla', figuras: 'PlayStation', losetas: 'PS one', niebla: 'PlayStation 2', ondas: 'PSP', malla: 'Mega Drive', estrellas: 'Saturn', espiral: 'Dreamcast', crt: 'NES', botones: 'Super Nintendo', bloques: 'Nintendo 64', cubos: 'GameCube', lineas: 'Wii', lcd: 'Game Boy', cuadros: 'Nintendo DS', crema: 'Nintendo 3DS', arte: 'Arte del juego', imagen: 'Imagen' };
 export const PANELS = { nube: 'Nube', tono: 'Tono', cristal: 'Cristal', gel: 'Gel', contorno: 'Contorno', perla: 'Perla', plano: 'Plano', relieve: 'Relieve', marco: 'Doble marco' };
 // Cada letra: nombre, familia y, si es variable, sus tres grosores (texto, destacado y títulos).
 export const FONTS = {
@@ -12,9 +12,9 @@ export const FONTS = {
 export const TITLES = { arcade: ['Recreativa', '"T Arcade"'], cartel: ['Cartel', '"T Cartel"'], comic: ['Cómic', '"T Comic"'], carreras: ['Carreras', '"T Carreras"'], gordita: ['Gordita', '"T Gordita"'], epica: ['Épica', '"T Epica"'], plantilla: ['Plantilla', '"T Plantilla"'], neon: ['Neón', '"T Neon"'] };
 export const WEIGHTS = { fina: 'Fina', normal: 'Normal', gruesa: 'Gruesa' };
 export const FOCUS = { anillo: 'Anillo', borde: 'Borde', esquinas: 'Esquinas', brillo: 'Brillo', relleno: 'Relleno' };
-export const PACKS = { burbuja: 'Burbuja', pixel: 'Píxel', madera: 'Madera', canal: 'Campanas', cristal: 'Cristal', consola: 'Clic' };
-export const LAYOUTS = { cine: 'Cine', tablero: 'Tablero', iconos: 'Iconos', doble: 'Paneles', menu: 'Menú', orbita: 'Órbita', 's-cinta': 'Pletina', 's-estuche': 'Estuche', 's-dial': 'Radio', 's-billetes': 'Billetes', 's-mapa': 'Mapa', 's-salon': 'Máquinas', 's-terminal': 'Terminal', 's-cajon': 'Caja de discos', 's-mosaico': 'Mosaico', 's-metro': 'Plano de metro' };
-export const SKINS = ['cinta', 'estuche', 'dial', 'billetes', 'mapa', 'salon', 'terminal', 'cajon', 'mosaico', 'metro', 'lluvia'];
+export const PACKS = { burbuja: 'Burbuja', pixel: 'Píxel', madera: 'Madera', canal: 'Canal', cristal: 'Cristal', consola: 'Consola' };
+export const LAYOUTS = { cine: 'Cine', tablero: 'Tablero', iconos: 'Iconos', canales: 'Canales', cruz: 'Cruz', fila: 'Fila', doble: 'Paneles', menu: 'Menú', cubo: 'Cubo', orbita: 'Órbita', 's-ps1': 'PlayStation', 's-psone': 'PS one', 's-ps2': 'PlayStation 2', 's-saturn': 'Saturn', 's-dc': 'Dreamcast', 's-md': 'Mega Drive Mini', 's-mini': 'Classic Mini', 's-n64': 'Nintendo 64', 's-gc': 'GameCube', 's-gb': 'Game Boy', 's-ds': 'Nintendo DS', 's-3ds': 'Nintendo 3DS' };
+export const SKINS = ['nes', 'snes', 'n64', 'gb', 'md', 'saturn', 'dc', 'ps1', 'psone', 'ps2', 'psp', 'gc', 'wii', 'ds', '3ds', 'switch'];
 export const ICONS = ['nes', 'snes', 'n64', 'gc', 'wii', 'switch', 'switch2', 'gb', 'gbc', 'gba', 'nds', '3ds', 'md', 'saturn', 'dc', 'psx', 'ps2', 'psp', 'wiiu', 'ps3', 'ps4', 'psvita', 'sms', 'gg', 'mcd', 'vb', 'xbox', 'x360', 'pce', 'neogeo', 'ngpc', 'ws', 'a2600', 'lynx', 'vsmile', 'otro'];
 export const SOUNDS = ['mover', 'ok', 'atras', 'cambio'];
 export const LIMITS = { image: 2 * 1024 * 1024, audio: 4 * 1024 * 1024, total: 12 * 1024 * 1024, files: 40 };

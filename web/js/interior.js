@@ -1,11 +1,11 @@
-import { T, slab, rr, asHole, piezas } from './carts.js'; import { face, poly } from './moulds.js'; import { mkCanvas, mix } from './art.js'; 
+import { T, slab, rr, asHole, piezas } from './carts.js'; import { face, poly } from './moulds.js'; import { mkCanvas, mix } from './art.js'; import * as mk from './marks.js';
 const { fixed, tex, add } = piezas, PI = Math.PI, K = 5;
 
 export const DENTRO = {
   switch: { x: -2.1, y: -56, claro: 'arte', marco: { w: 29, h: 35.6, dx: -.4, dy: -.2 }, pinzas: [[-38.5, 54.5], [-38.5, -7]], flecha: 14.5 },
   switch2: { x: -2.1, y: -56, claro: 'arte', marco: { w: 29, h: 35.6, dx: -.4, dy: -.2 }, pinzas: [[-38.5, 54.5], [-38.5, -7]], flecha: 14.5 },
-  nds: { x: -9.5, y: -18.5, claro: 'papel', marco: { w: 47, h: 47.5, dx: .4, dy: 0, boca: [2, 17] }, gba: [-37.8, 18.5, 34] },
-  '3ds': { x: -4, y: -24.5, marco: { w: 50, h: 49, dx: 2.4, dy: 0, boca: [-1, 17] }, ventanas: [[-46, 42], [-18, 42], [10.4, 42], [-46, 15], [-18, 15], [10.4, 15], [-46, -13], [-46, -41]], tapa: [-12, 17.5, 46].flatMap(x => [42, 15, -13, -41].map(y => [x, y])), placas: [[39, 41], [39, -35]] },
+  nds: { x: -9.5, y: -18.5, claro: 'papel', marco: { w: 47, h: 47.5, dx: .4, dy: 0, boca: [2, 17] }, gba: [-37.8, 18.5, 34], logo: ['DS', 35.6, -19, 49] },
+  '3ds': { x: -4, y: -24.5, marco: { w: 50, h: 49, dx: 2.4, dy: 0, boca: [-1, 17] }, ventanas: [[-46, 42], [-18, 42], [10.4, 42], [-46, 15], [-18, 15], [10.4, 15], [-46, -13], [-46, -41]], tapa: [-12, 17.5, 46].flatMap(x => [42, 15, -13, -41].map(y => [x, y])), placas: [[39, 41], [39, -35]], logo: ['3DS', 41, 5, 30] },
   psvita: { x: 0, y: -10, marco: { w: 37, h: 66, dx: 0, dy: 14, alto: 60 }, ranura: [0, 20, 15, 21] },
   gc: { x: -5, y: 0, tarjeta: [18, 66] },
   md: { x: 0, y: 9, giro: PI / 2 }, sms: { x: 1, y: -3, giro: -PI / 2 },
@@ -16,7 +16,7 @@ function hundido(q, x, y, w, h, r, color, f = 1) {
   q.strokeStyle = `rgba(255,255,255,${.5 * f})`; q.lineWidth = .3; marca(q, x + .15, y - .2, w + .3, h + .3, r); q.stroke(); q.restore();
 }
 const sombra = (q, x, y, w, h, r, a, b = 2.4) => { q.save(); q.shadowColor = `rgba(0,0,0,${a})`; q.shadowBlur = K * b; q.shadowOffsetX = K * .5; q.shadowOffsetY = K * .9; q.fillStyle = 'rgba(0,0,0,1)'; q.globalAlpha = 1; q.shadowOffsetX += 9000; q.translate(-9000 / K, 0); marca(q, x, y, w, h, r); q.fill(); q.restore(); };
-
+const relieve = (q, claro, f) => { const t = mkCanvas(q.canvas.width, q.canvas.height), g = t.getContext('2d'); g.setTransform(q.getTransform()); f(g); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; for (const [d, c, a] of [[-.2, '#fff', claro ? .9 : .2], [.2, '#000', claro ? .34 : .65]]) { g.fillStyle = c; g.fillRect(0, 0, t.width, t.height); q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = a; q.drawImage(t, d * K, d * K); q.restore(); } };
 function limpio(f, alto) { const w = 48, h = 78, c = mkCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(f, 0, 0, w, h); const D = g.getImageData(0, 0, w, h).data, L = (x, y) => { const i = (y * w + x) * 4; return D[i] * .3 + D[i + 1] * .59 + D[i + 2] * .11; }, F = Array.from({ length: h }, (_, y) => { let s = 0; if (y < h - 1) for (let x = 0; x < w - 1; x++) s += Math.max(0, Math.abs(L(x, y) - L(x + 1, y)) + Math.abs(L(x, y) - L(x, y + 1)) - 50); return s; }), n = Math.round(alto * h); let mejor = 1e9, en = 0; for (let y = Math.round(h * .14); y + n <= h * .95; y++) { let s = 0; for (let j = 0; j < n; j++) s += F[y + j]; if (s < mejor) { mejor = s; en = y; } } return en / h; }
 function hoja(o) {
   if (o.hoja) return o.hoja; const { w, h, d, c } = o, W = (w * 2 + d) * K, H = h * K, q = mkCanvas(W, H), g = q.getContext('2d'), f = c.front, sw = f.width * .82, sh = sw * H / W, y = limpio(f, sh / f.height) * f.height; g.imageSmoothingQuality = 'high'; g.filter = `blur(${K * 1.3}px)`; g.drawImage(f, f.width * .09, y, sw, sh, -12, -12, W + 24, H + 24); g.filter = 'none'; return o.hoja = q;
@@ -31,6 +31,8 @@ function suelo(o, D, lado, W, H, cx, cw, ch) {
   for (const [x, y] of (base ? D.ventanas : D.tapa) || []) hundido(q, x, y, 14, 14, 2.6, papel, .7);
   if (base) {
     for (const [x, y] of D.placas || []) hundido(q, x, y, 17, 22, 4, mix(color, '#ffffff', .3), .28);
+    if (D.logo) { const [t, x, y, L] = D.logo, s = L / mk.dsWidth(t); relieve(q, claro, g => { g.translate(x, -y); g.rotate(-PI / 2); mk.dsLogo(g, -L / 2, -175 * s, s, t, '#000'); }); }
+    if (D.tarjeta) relieve(q, claro, g => { mk.gamecube(g, D.x - 27, H * .4, 4.6, '#000'); mk.put(g, 'NINTENDO', D.x - 18, H * .4 - 2.7, 3.5, '#000', { font: 'Chakra Petch,sans-serif', w: 34 }); mk.put(g, 'GAMECUBE', D.x - 18, H * .4 + 2.3, 6, '#000', { font: 'Chakra Petch,sans-serif', w: 40 }); });
     if (D.ranura) { const [x, y, a, b] = D.ranura; hundido(q, x, y, a, b, 2, papel, .8); hundido(q, x, y - 1, a - 3, b - 2.4, 1.4, mix(color, '#000000', .12), .6); }
     const m = D.marco; if (m) { const x = D.x + m.dx, y = D.y + m.dy; sombra(q, x, y, m.w, m.h, 4, claro ? .5 : .85); if (D.claro !== 'arte') { marca(q, x, y, m.w - 1, m.h - 1, 4); q.fillStyle = mix(color, '#000000', claro ? .1 : .22); q.fill(); } if (m.boca) hundido(q, x + m.w / 2 + 1.5, D.y + m.boca[0], 15, m.boca[1] - 1, 6, mix(color, '#000000', claro ? .05 : .2), claro ? .45 : .9); marca(q, D.x, D.y, cw + 3, ch + 3, 2); q.fillStyle = 'rgba(0,0,0,.26)'; q.fill(); if (D.ranura) { const [a, b, e, f] = D.ranura; hundido(q, a, b, e, f, 2, papel, .8); hundido(q, a, b - 1, e - 3, f - 2.4, 1.4, mix(color, '#000000', .12), .6); } }
     for (const [x, y] of D.pinzas || []) { sombra(q, x, y, 23, 16, 3, .3, 1.6); hundido(q, x, y, 21, 14, 3, dos ? 'rgba(255,190,190,.5)' : 'rgba(255,255,255,.55)', .5); }

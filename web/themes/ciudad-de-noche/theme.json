@@ -1,39 +1,39 @@
 {
- "bifrost": 1,
- "id": "ciudad-de-noche",
- "name": "Ciudad de noche",
- "description": "Una ciudad pixelada bajo la luna, con las ventanas encendidas.",
- "tags": [
-  "pixel",
-  "oscuro",
-  "paisaje"
- ],
- "author": "Klak",
- "version": "1.0.0",
- "license": "CC BY 4.0",
- "colors": {
-  "base": "#141a3a",
-  "accent": "#ffcf5c",
-  "accent2": "#ff7a8a",
-  "text": "#f2f4ff",
-  "panel": "#1f274f"
- },
- "dark": true,
- "style": {
-  "panel": "cristal",
-  "font": "pixel",
-  "radius": 10,
-  "blur": 12,
-  "focus": "esquinas"
- },
- "wall": {
-  "type": "imagen",
-  "move": false,
-  "top": "arriba.svg",
-  "bottom": "abajo.svg"
- },
- "home": "tablero",
- "sounds": {
-  "pack": "pixel"
- }
+  "bifrost": 1,
+  "id": "ciudad-de-noche",
+  "name": "Ciudad de noche",
+  "description": "Una ciudad pixelada bajo la luna, con las ventanas encendidas.",
+  "tags": [
+    "pixel",
+    "oscuro",
+    "paisaje"
+  ],
+  "author": "Klak",
+  "version": "1.0.0",
+  "license": "CC BY 4.0",
+  "colors": {
+    "base": "#141a3a",
+    "accent": "#ffcf5c",
+    "accent2": "#ff7a8a",
+    "text": "#f2f4ff",
+    "panel": "#1f274f"
+  },
+  "dark": true,
+  "style": {
+    "panel": "cristal",
+    "font": "pixel",
+    "radius": 10,
+    "blur": 12,
+    "focus": "esquinas"
+  },
+  "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+  },
+  "home": "tablero",
+  "sounds": {
+    "pack": "pixel"
+  }
 }

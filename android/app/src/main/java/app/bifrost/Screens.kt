@@ -95,6 +95,8 @@ abstract class ScreenActivity : Activity() {
             addJavascriptInterface(Bridge(this@ScreenActivity), "Bifrost")
         }
         setContentView(web)
+        // Las barras se quitan ya: si la otra pantalla se queda con el foco, a esta no le llega el aviso y saldrían encima.
+        window.insetsControllerCompat()
         web.loadUrl("https://$HOST/assets/web/$page")
     }
 
@@ -106,7 +108,7 @@ abstract class ScreenActivity : Activity() {
 
     override fun onWindowFocusChanged(has: Boolean) {
         super.onWindowFocusChanged(has)
-        if (has) window.insetsControllerCompat()
+        window.insetsControllerCompat()
     }
 
     @Suppress("DEPRECATION")
@@ -199,7 +201,11 @@ class TopActivity : ScreenActivity() {
     var shown = false
     private var asked = false
 
-    override fun onCreate(state: Bundle?) { solo = secondScreen() == null; Hub.top = this; super.onCreate(state) }
+    override fun onCreate(state: Bundle?) {
+        solo = secondScreen() == null; Hub.top = this; super.onCreate(state)
+        // La primera vez que se pulsa Inicio con Klak como pantalla de inicio, Android crea otra en vez de avisar a la que había.
+        asked = Hub.playing && state == null
+    }
     /** Llega al pulsar Inicio o el icono; si se cierra lo que había delante, no llega. */
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); asked = true }
     override fun onResume() { super.onResume(); shown = true; showBottom(); val a = asked; asked = false; Game.returned(this, a) }

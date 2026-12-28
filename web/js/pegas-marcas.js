@@ -1,1 +1,8 @@
-export const DE_MARCA = {};
+import * as mk from './marks.js'; import * as mm from './marcas.js';
+const base = (c, r = 12) => (g, w, h) => { g.fillStyle = c; g.beginPath(); g.roundRect(0, 0, w, h, r); g.fill(); }, sobre = (c, f, r) => (g, w, h) => { base(c, r)(g, w, h); f(g, w, h); };
+export const DE_MARCA = {
+  'm-nin': ['Nintendo', 150, 58, sobre('#e60012', (g, w, h) => mk.oval(g, w / 2, h / 2, 128, '#fff'), 16)], 'm-sfc': ['Super Nintendo', 150, 70, sobre('#f4f3f0', (g, w, h) => mk.superNintendo(g, 12, 17, w - 24, '#5a4fa0'))], 'm-n64': ['Nintendo 64', 104, 100, sobre('#1b2350', (g, w, h) => mk.n64(g, w / 2, h / 2, 47))], 'm-gc': ['GameCube', 92, 92, sobre('#4b3f96', (g, w, h) => mk.gamecube(g, w / 2, h / 2, 31))],
+  'm-wii': ['Wii', 118, 74, sobre('#fbfbfc', (g, w, h) => mk.wii(g, w / 2, h / 2, 44, '#8b9299'))], 'm-switch': ['Switch', 88, 88, sobre('#e60012', (g, w, h) => mk.joycons(g, w / 2, h / 2, 54, '#fff'), 18)], 'm-gb': ['Game Boy', 168, 52, sobre('#c9c6be', (g, w, h) => mk.gameboy(g, 13, h / 2 - 9, 17.5, '#2d2a86'))],
+  'm-sega': ['SEGA', 140, 66, sobre('#fff', (g, w, h) => mk.sega(g, w / 2, h / 2, 40, '#1a5fc4', '#fff'))], 'm-md': ['Mega Drive', 160, 66, sobre('#141417', (g, w, h) => mk.megaDrive(g, w / 2, h / 2, 136))], 'm-dc': ['Dreamcast', 92, 92, sobre('#fbfaf6', (g, w, h) => mk.swirl(g, w / 2, h / 2, 34, '#2f74c4'), 46)],
+  'm-ps': ['PlayStation', 98, 90, sobre('#f3f3f5', (g, w, h) => mk.ps(g, w / 2, h / 2, 33))], 'm-ps2': ['PlayStation 2', 150, 62, sobre('#0d1440', (g, w, h) => mk.ps2(g, w / 2, h / 2, 116, '#7fa6ff'))], 'm-xbox': ['Xbox', 150, 62, sobre('#0f130d', (g, w, h) => mm.xbox(g, w / 2, h / 2, 118, '#a6e04a'))], 'm-360': ['Xbox 360', 92, 92, sobre('#fff', (g, w, h) => mm.esfera(g, w / 2, h / 2, 38), 46)], 'm-neo': ['Neo Geo', 168, 58, sobre('#0c0c0e', (g, w, h) => mm.neogeo(g, w / 2, h / 2, 140, '#e2b84a'))],
+};

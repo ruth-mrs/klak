@@ -1,12 +1,12 @@
-# Klak 1.0
+# Klak 1.1
 
 ## Not connected with the manufacturers
 Klak is an independent app made by fans. It isn’t affiliated with Nintendo, Sony, Sega, Microsoft, Atari, SNK, NEC, Bandai, VTech, AYN or any other company. None of them sponsors or has approved it.
 
-The names of consoles, games and services are trademarks of their owners. They’re only used here to say what the app works with.
+The names and logos of consoles, games and services are trademarks of their owners. They’re only used here to identify each console and say what the app works with.
 
 ## What’s drawn here
-The 3D consoles, cartridges and discs are our own models, made with code. They follow the shape of the originals but don’t carry their logos. The menus, backgrounds, sounds and sample games are made up.
+The 3D consoles, cartridges and discs are our own models, made with code. They follow the shape, colours and lettering of the originals. Some themes are reminiscent of a console’s menu, but they’re made from scratch: they carry none of its files, sounds or code. The sample games are made up.
 
 ## Your games
 No games, BIOS files, keys or emulators are included, nor links to get them. The app opens the files you already have with the emulators you install. Only use copies you can legally own in your country.

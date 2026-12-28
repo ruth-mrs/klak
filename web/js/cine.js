@@ -1,5 +1,5 @@
 import { $t, $n, LOC, bajo, saluda } from './idioma.js';
-import { app, N, nav, $, $$, esc, clamp, btn, field, toggle, chips, slider, empty, sysPic } from './kit.js'; import { icon } from './icons.js'; import { play } from './sfx.js'; import { SYS, cajaDe } from './data.js'; import { on, systemsIn, escenaDe, colorOf } from './state.js'; import { ligero } from './ritmo.js'; import { pintaEscena } from './escena.js';
+import { app, N, nav, $, $$, esc, clamp, btn, field, toggle, chips, slider, empty, sysPic } from './kit.js'; import { icon } from './icons.js'; import { play } from './sfx.js'; import { SYS, cajaDe } from './data.js'; import { on, systemsIn, escenaDe, colorOf } from './state.js'; import { tinte } from './color.js'; import { ligero } from './ritmo.js'; import { pintaEscena } from './escena.js';
 export const FILAS = { fijos: $t('Fijados'), fav: $t('Favoritos'), carpetas: $t('Tus carpetas'), sin: $t('Sin estrenar'), porque: $t('Porque has jugado a…'), consolas: $t('Tus consolas'), porsis: $t('Una fila por consola'), accesos: $t('Accesos') };
 const corto = () => ligero() ? 10 : 16, dia = () => new Date().toLocaleDateString('sv');
 let barajado = {}; const hoy = (k, f) => { const L = app.LIB, d = dia(); if (barajado.L !== L || barajado.d !== d) barajado = { L, d }; return barajado[k] ||= (() => { const n = s => { let h = 7; for (const c of d + s) h = Math.imul(h, 33) ^ c.charCodeAt(0); return h >>> 0; }; return f().map(g => [n(g.id), g]).sort((a, b) => a[0] - b[0]).map(x => x[1]); })(); };
@@ -45,7 +45,7 @@ async function carta(c) {
 export function monta(r) {
   r.querySelectorAll('.tiraC').forEach(t => { const k = t.parentElement.dataset.f; if (corrido[k]) t.scrollLeft = corrido[k]; t.onscroll = () => { corrido[k] = t.scrollLeft; }; }); r.querySelectorAll('canvas.esc').forEach(carta);
 }
-let luz; const ilumina = () => { clearTimeout(luz); luz = setTimeout(async () => { const g = app.byId(app.ui.game) || app.recents()[0], c = g && await colorOf(g).catch(() => null); if (c) document.body.style.setProperty('--glow', c); }, 240); };
+let luz; const ilumina = () => { clearTimeout(luz); luz = setTimeout(async () => { const g = app.byId(app.ui.game) || app.recents()[0], c = g && await colorOf(g).catch(() => null); if (c) { document.body.style.setProperty('--glow', c); document.body.style.setProperty('--g3', tinte(c, 34)); } }, 240); };
 export function encuadra() {
   ilumina(); if (!app.ui.pad) return; const m = $('#main'), e = $('#main .f'), f = e?.closest('.filaC'), suave = app.P.layout.motion ? 'smooth' : 'auto'; if (!e) return; if (!f || f === m.querySelector('.filaC')) m.scrollTo({ top: 0, behavior: suave }); else m.scrollTo({ top: f.offsetTop - 6, behavior: suave });
   const t = e.closest('.tiraC'); if (t) t.scrollTo({ left: e.offsetLeft - parseFloat(getComputedStyle(t).paddingLeft), behavior: suave });

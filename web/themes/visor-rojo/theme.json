@@ -1,38 +1,38 @@
 {
- "bifrost": 1,
- "id": "visor-rojo",
- "name": "Visor rojo",
- "description": "Todo en negro y rojo, como asomarse a un visor en la oscuridad.",
- "tags": [
-  "rojo",
-  "oscuro",
-  "retro"
- ],
- "author": "Klak",
- "version": "1.0.0",
- "license": "CC BY 4.0",
- "colors": {
-  "base": "#0a0002",
-  "accent": "#ff2638",
-  "accent2": "#8f0f1c",
-  "text": "#ffd9dc",
-  "panel": "#1c0408"
- },
- "dark": true,
- "style": {
-  "panel": "marco",
-  "font": "pixel",
-  "radius": 4,
-  "focus": "borde"
- },
- "wall": {
-  "type": "imagen",
-  "move": false,
-  "top": "arriba.svg",
-  "bottom": "abajo.svg"
- },
- "home": "orbita",
- "sounds": {
-  "pack": "pixel"
- }
+  "bifrost": 1,
+  "id": "visor-rojo",
+  "name": "Visor rojo",
+  "description": "Todo en negro y rojo, como mirar dentro de un visor 3D de 1995. El inicio es un cubo.",
+  "tags": [
+    "nintendo",
+    "oscuro",
+    "retro"
+  ],
+  "author": "Klak",
+  "version": "1.0.0",
+  "license": "CC BY 4.0",
+  "colors": {
+    "base": "#0a0002",
+    "accent": "#ff2638",
+    "accent2": "#8f0f1c",
+    "text": "#ffd9dc",
+    "panel": "#1c0408"
+  },
+  "dark": true,
+  "style": {
+    "panel": "marco",
+    "font": "pixel",
+    "radius": 4,
+    "focus": "borde"
+  },
+  "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+  },
+  "home": "cubo",
+  "sounds": {
+    "pack": "pixel"
+  }
 }

@@ -1,6 +1,8 @@
 import { contrast } from '../themes/formato.js';
 export const toHsl = x => { const [r, g, b] = [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l = (M + m) / 2; return [d ? Math.round(60 * (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4)) : 0, d ? Math.round(100 * d / (1 - Math.abs(2 * l - 1))) : 0, Math.round(l * 100)]; };
 export const toHex = ([h, s, l]) => { l /= 100; const a = s / 100 * Math.min(l, 1 - l); return '#' + [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }).join(''); };
+const canales = x => { let h = x.slice(1); if (h.length < 5) h = [...h].map(c => c + c).join(''); return [0, 2, 4, 6].map(i => i < h.length ? parseInt(h.slice(i, i + 2), 16) : 255); }, dos = n => Math.round(n).toString(16).padStart(2, '0');
+export function tinte(a, p, b = '#0000') { const A = canales(a), B = canales(b), x = A[3] * p / 100, y = B[3] * (1 - p / 100), t = x + y; return '#' + [0, 1, 2].map(i => dos(t ? (A[i] * x + B[i] * y) / t : 0)).join('') + (t > 254.5 ? '' : dos(t)); }
 export const claro = c => contrast('#ffffff', c) < 2.1;
 export function legible(c, base, min = 3.4) { let [h, s, l] = toHsl(c); const d = toHsl(base)[2] < 50 ? 3 : -3; for (let i = 0; i < 30 && contrast(toHex([h, s, l]), base) < min; i++) l = Math.max(4, Math.min(96, l + d)); return toHex([h, s, l]); }
 export function vivo(img) {

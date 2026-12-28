@@ -85,13 +85,13 @@ El texto debe leerse bien sobre el fondo y los paneles. El revisor avisa si el c
 | `focus` | `anillo` `borde` `esquinas` `brillo` `relleno` |
 | `radius` | Redondez de las esquinas, de `0` a `30` |
 | `blur` | Desenfoque del cristal, de `0` a `40` |
-| `skin` | Detalles de un tema ilustrado: `cinta` `estuche` `dial` `billetes` `mapa` `salon` `terminal` `cajon` `mosaico` `metro` `lluvia` |
+| `skin` | Detalles de una consola: `nes` `snes` `n64` `gb` `md` `saturn` `dc` `ps1` `psone` `ps2` `psp` `gc` `wii` `ds` `3ds` `switch` |
 
 ### Fondo (`wall`)
 
 | Campo | Qué es |
 |---|---|
-| `type` | `seda` `foco` `horizonte` `franjas` `grano` `aurora` `puntos` `rejilla` `olas` `burbujas` `aero` `liso` `constelacion` `dunas` `lluvia` `agua` `papel` `azulejo` `carta` `madera` `tablas` `lona` `metal` `moqueta` `barrido` `formas` `plano`, `arte` (la carátula del juego) o `imagen` (la tuya) |
+| `type` | `seda` `foco` `horizonte` `franjas` `grano` `aurora` `puntos` `rejilla` `olas` `burbujas` `aero` `liso` `ondas` `lineas` `cuadros` `cubos` `niebla` `espiral` `figuras` `estrellas` `bloques` `botones` `malla` `crt` `lcd` `losetas` `crema`, `arte` (la carátula del juego) o `imagen` (la tuya) |
 | `top` | Imagen de la pantalla de arriba |
 | `bottom` | Imagen de la pantalla de abajo |
 | `move` | `false` para que el fondo no se mueva |
@@ -105,24 +105,32 @@ Con una sola imagen, se usa en las dos pantallas. En una consola de una pantalla
 | `cine` | El juego elegido a toda pantalla y filas de carátulas. Es el que sale si no pones ninguno |
 | `tablero` | Widgets de distintos tamaños |
 | `iconos` | Rejilla de iconos que se desplaza de lado |
+| `canales` | Doce cuadros por página, con el reloj abajo |
+| `cruz` | Categorías en horizontal y contenido en vertical |
+| `fila` | Una fila de juegos grandes |
 | `doble` | Paneles grandes para tocar |
 | `menu` | Pantalla de título con una lista |
+| `cubo` | Un cubo que gira con la cruceta |
 | `orbita` | El último juego en el centro y lo demás alrededor |
 
-También puedes usar los menús ilustrados. Quedan mejor con su `skin` y su fondo:
+También puedes usar los menús que imitan a los de cada consola. Quedan mejor con el fondo y el `skin` de la misma consola:
 
-| Opción | Cómo es | `wall` y `skin` |
+| Opción | Consola | `wall` y `skin` |
 |---|---|---|
-| `s-cinta` | Una cinta y sus teclas | `metal`, `cinta` |
-| `s-estuche` | Tus cartuchos en su funda | `lona`, `estuche` |
-| `s-dial` | Sintoniza lo que quieras | `madera`, `dial` |
-| `s-billetes` | Un taco de entradas | `puntos`, `billetes` |
-| `s-mapa` | Una isla que recorrer | `carta`, `mapa` |
-| `s-salon` | Una fila de recreativas | `moqueta`, `salon` |
-| `s-terminal` | Todo con órdenes | `barrido`, `terminal` |
-| `s-cajon` | Pasa las fundas | `tablas`, `cajon` |
-| `s-mosaico` | Bloques de color | `formas`, `mosaico` |
-| `s-metro` | Tus juegos son paradas | `plano`, `metro` |
+| `s-ps1` | PlayStation | `figuras`, `ps1` |
+| `s-psone` | PS one | `losetas`, `psone` |
+| `s-ps2` | PlayStation 2 | `niebla`, `ps2` |
+| `s-saturn` | Saturn | `estrellas`, `saturn` |
+| `s-dc` | Dreamcast | `espiral`, `dc` |
+| `s-md` | Mega Drive Mini | `malla`, `md` |
+| `s-mini` | NES o Super Nintendo Classic Mini | `crt` y `nes`, o `botones` y `snes` |
+| `s-n64` | Nintendo 64 | `bloques`, `n64` |
+| `s-gc` | GameCube | `cubos`, `gc` |
+| `s-gb` | Game Boy | `lcd`, `gb` |
+| `s-ds` | Nintendo DS | `cuadros`, `ds` |
+| `s-3ds` | Nintendo 3DS | `crema`, `3ds` |
+
+La PSP usa `cruz` con `ondas`; la Wii, `canales` con `lineas`; la Switch, `fila` con `liso`.
 
 Quien use tu tema puede elegir otro en el Taller.
 
@@ -186,5 +194,5 @@ Los demás lo añaden en **Tienda, Añadir un catálogo de la comunidad**. Tus t
 ## Antes de publicar
 
 - Usa imágenes, sonidos y letras tuyos o con permiso, y di de quién son en `description`.
-- No copies el menú de una consola, ni logotipos, sonidos o arte de un juego: pueden pedirte que retires el tema.
+- Inspirarse en una consola está bien. Copiar sus logotipos, sus sonidos o el arte de un juego puede hacer que te pidan retirar el tema.
 - Míralo en las dos pantallas y muévete con la cruceta: lo elegido tiene que verse siempre. Prueba también la letra en **Enorme** y, si puedes, una sola pantalla: en el ordenador es `http://localhost:5178/solo.html`.

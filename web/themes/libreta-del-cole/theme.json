@@ -1,37 +1,37 @@
 {
- "bifrost": 1,
- "id": "libreta-del-cole",
- "name": "Libreta del cole",
- "description": "Papel cuadriculado y garabatos a boli de mandos y cartuchos en el margen.",
- "tags": [
-  "claro",
-  "dibujo"
- ],
- "author": "Klak",
- "version": "1.0.0",
- "license": "CC BY 4.0",
- "colors": {
-  "base": "#fbf8ee",
-  "accent": "#2458c6",
-  "accent2": "#d9344a",
-  "text": "#22304f",
-  "panel": "#ffffff"
- },
- "dark": false,
- "style": {
-  "panel": "perla",
-  "font": "redonda",
-  "radius": 12,
-  "focus": "anillo"
- },
- "wall": {
-  "type": "imagen",
-  "move": false,
-  "top": "arriba.svg",
-  "bottom": "abajo.svg"
- },
- "home": "iconos",
- "sounds": {
-  "pack": "madera"
- }
+  "bifrost": 1,
+  "id": "libreta-del-cole",
+  "name": "Libreta del cole",
+  "description": "Papel cuadriculado y garabatos a boli de mandos y cartuchos en el margen.",
+  "tags": [
+    "claro",
+    "dibujo"
+  ],
+  "author": "Klak",
+  "version": "1.0.0",
+  "license": "CC BY 4.0",
+  "colors": {
+    "base": "#fbf8ee",
+    "accent": "#2458c6",
+    "accent2": "#d9344a",
+    "text": "#22304f",
+    "panel": "#ffffff"
+  },
+  "dark": false,
+  "style": {
+    "panel": "perla",
+    "font": "redonda",
+    "radius": 12,
+    "focus": "anillo"
+  },
+  "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+  },
+  "home": "canales",
+  "sounds": {
+    "pack": "madera"
+  }
 }

@@ -1,39 +1,40 @@
 {
- "bifrost": 1,
- "id": "autopista-86",
- "name": "Autopista 86",
- "description": "Sol a rayas, palmeras y una carretera infinita al atardecer.",
- "tags": [
-  "neon",
-  "oscuro",
-  "paisaje"
- ],
- "author": "Klak",
- "version": "1.0.0",
- "license": "CC BY 4.0",
- "colors": {
-  "base": "#1b0b34",
-  "accent": "#ff9d4d",
-  "accent2": "#e83e8c",
-  "text": "#fff0f6",
-  "panel": "#2d1350"
- },
- "dark": true,
- "style": {
-  "panel": "cristal",
-  "font": "tecnica",
-  "radius": 8,
-  "blur": 10,
-  "focus": "brillo"
- },
- "wall": {
-  "type": "imagen",
-  "move": false,
-  "top": "arriba.svg",
-  "bottom": "abajo.svg"
- },
- "home": "menu",
- "sounds": {
-  "pack": "consola"
- }
+  "bifrost": 1,
+  "id": "autopista-86",
+  "name": "Autopista 86",
+  "description": "Sol a rayas, palmeras y una carretera infinita al atardecer.",
+  "tags": [
+    "neon",
+    "oscuro",
+    "paisaje"
+  ],
+  "author": "Klak",
+  "version": "1.0.0",
+  "license": "CC BY 4.0",
+  "colors": {
+    "base": "#1b0b34",
+    "accent": "#ff9d4d",
+    "accent2": "#e83e8c",
+    "text": "#fff0f6",
+    "panel": "#2d1350"
+  },
+  "dark": true,
+  "style": {
+    "skin": "md",
+    "panel": "cristal",
+    "font": "tecnica",
+    "radius": 8,
+    "blur": 10,
+    "focus": "brillo"
+  },
+  "wall": {
+    "type": "imagen",
+    "move": false,
+    "top": "arriba.svg",
+    "bottom": "abajo.svg"
+  },
+  "home": "menu",
+  "sounds": {
+    "pack": "consola"
+  }
 }

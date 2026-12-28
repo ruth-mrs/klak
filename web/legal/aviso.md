@@ -1,12 +1,12 @@
-# Klak 1.0
+# Klak 1.1
 
 ## Sin relación con los fabricantes
 Klak es una aplicación independiente hecha por aficionados. No está afiliada a Nintendo, Sony, Sega, Microsoft, Atari, SNK, NEC, Bandai, VTech, AYN ni ninguna otra empresa. Ninguna la patrocina ni la ha aprobado.
 
-Los nombres de consolas, juegos y servicios son marcas de sus dueños. Aquí solo sirven para decir con qué es compatible la aplicación.
+Los nombres y los logotipos de consolas, juegos y servicios son marcas de sus dueños. Aquí solo sirven para reconocer cada consola y decir con qué es compatible la aplicación.
 
 ## Qué hay dibujado aquí
-Las consolas, los cartuchos y los discos en 3D son modelos propios hechos con código. Siguen la forma de los originales, pero no llevan sus logotipos. Los menús, los fondos, los sonidos y los juegos de muestra son inventados.
+Las consolas, los cartuchos y los discos en 3D son modelos propios hechos con código. Siguen la forma, los colores y los rótulos de los originales. Algunos temas recuerdan al menú de una consola, pero están hechos desde cero: no llevan archivos, sonidos ni código suyos. Los juegos de muestra son inventados.
 
 ## Tus juegos
 No se incluyen juegos, BIOS, claves ni emuladores, ni enlaces para conseguirlos. La aplicación abre los archivos que ya tienes con los emuladores que tú instales. Usa solo copias que puedas tener legalmente en tu país.

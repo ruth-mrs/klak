@@ -23,6 +23,7 @@
    },
    "dark": true,
    "style": {
+    "skin": "md",
     "panel": "cristal",
     "font": "tecnica",
     "radius": 8,
@@ -46,7 +47,7 @@
    "name": "Bolsillo plateado",
    "description": "Pantalla de cristal líquido en grises y carcasa de aluminio. Muy sobrio.",
    "tags": [
-    "gris",
+    "nintendo",
     "claro",
     "portatil"
    ],
@@ -62,6 +63,7 @@
    },
    "dark": false,
    "style": {
+    "skin": "gb",
     "panel": "marco",
     "font": "pixel",
     "radius": 3,
@@ -122,9 +124,9 @@
    "bifrost": 1,
    "id": "cuadricula-8-bits",
    "name": "Cuadrícula 8 bits",
-   "description": "Papel cuadriculado, una raya roja y mucho blanco. Limpio y ordenado.",
+   "description": "Las cajas blancas con cuadrícula de los juegos de 8 bits, con rojo y negro de consola.",
    "tags": [
-    "cuadros",
+    "sega",
     "claro",
     "retro"
    ],
@@ -161,9 +163,9 @@
    "bifrost": 1,
    "id": "edicion-dorada",
    "name": "Edición dorada",
-   "description": "Plástico dorado con purpurina y un sol grabado, como las ediciones especiales.",
+   "description": "Plástico dorado con purpurina y grabados de aventura, como los cartuchos especiales.",
    "tags": [
-    "dorado",
+    "nintendo",
     "oscuro",
     "aventura"
    ],
@@ -240,7 +242,7 @@
    "name": "Índigo translúcido",
    "description": "La carcasa que dejaba ver la placa: pistas, chips y tornillos bajo plástico violeta.",
    "tags": [
-    "translucido",
+    "nintendo",
     "oscuro",
     "portatil"
    ],
@@ -305,7 +307,7 @@
     "top": "arriba.svg",
     "bottom": "abajo.svg"
    },
-   "home": "iconos",
+   "home": "canales",
    "sounds": {
     "pack": "madera"
    }
@@ -314,9 +316,9 @@
    "bifrost": 1,
    "id": "madera-del-78",
    "name": "Madera del 78",
-   "description": "Panel de nogal, rendijas negras y franjas naranjas de los años setenta.",
+   "description": "Panel de nogal, rendijas negras y franjas naranjas de los primeros cartuchos.",
    "tags": [
-    "madera",
+    "atari",
     "oscuro",
     "retro"
    ],
@@ -392,11 +394,11 @@
   },
   {
    "bifrost": 1,
-   "id": "tarjeta-fina",
-   "name": "Tarjeta fina",
-   "description": "Plástico blanco, franja naranja y letras negras. Sencillo y muy ochentero.",
+   "id": "tarjeta-hu",
+   "name": "Tarjeta blanca",
+   "description": "Plástico blanco, franja naranja y letras negras: la consola más pequeña de los ochenta.",
    "tags": [
-    "blanco",
+    "pc engine",
     "claro",
     "retro"
    ],
@@ -423,7 +425,7 @@
     "top": "arriba.svg",
     "bottom": "abajo.svg"
    },
-   "home": "tablero",
+   "home": "fila",
    "sounds": {
     "pack": "consola"
    }
@@ -432,9 +434,9 @@
    "bifrost": 1,
    "id": "visor-rojo",
    "name": "Visor rojo",
-   "description": "Todo en negro y rojo, como asomarse a un visor en la oscuridad.",
+   "description": "Todo en negro y rojo, como mirar dentro de un visor 3D de 1995. El inicio es un cubo.",
    "tags": [
-    "rojo",
+    "nintendo",
     "oscuro",
     "retro"
    ],
@@ -461,7 +463,7 @@
     "top": "arriba.svg",
     "bottom": "abajo.svg"
    },
-   "home": "orbita",
+   "home": "cubo",
    "sounds": {
     "pack": "pixel"
    }

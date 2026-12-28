@@ -34,26 +34,26 @@ export const PRESETS = {
   atardecer: M('Atardecer',  true,  '#ff8d69', '#ffd07a', '#25132e', ['#fff0e7', '#bd4220', '#96680a'], { wall: 'horizonte', panel: 'cristal', font: 'ancha', radius: 20 }),
   editorial: M('Editorial',  false, '#a5341f', '#2c5f64', '#f5efe4', ['#1a1613', '#ff9073', '#92cac6'], { wall: 'grano', panel: 'contorno', font: 'limpia', title: 'libro', focus: 'borde', radius: 5 }),
   voltaje:   M('Voltaje',    true,  '#caff33', '#f4f6ec', '#0c0d0b', ['#eef0e5', '#4b6800', '#24271c'], { wall: 'franjas', panel: 'tono', font: 'grotesca', caps: true, focus: 'borde', radius: 6 }),
-  oliva:     M('Oliva',      false, '#365418', '#7f2850', '#cbd4a4', ['#151b0e', '#b9d45e', '#eb97b6'], { wall: 'grano', panel: 'tono', font: 'grotesca', title: 'pixel', radius: 7 }),
+  dmg:       M('Verde DMG',  false, '#365418', '#7f2850', '#cbd4a4', ['#151b0e', '#b9d45e', '#eb97b6'], { wall: 'grano', panel: 'tono', font: 'grotesca', title: 'pixel', radius: 7 }),
 };
-const C = (name, dark, accent, accent2, base, o) => ({ name: $t(name), dark, accent, accent2, base, blur: 16, move: true, focus: 'anillo', panel: 'plano', radius: 12, font: 'redonda', wall: 'liso', ink: '', paper: '', sound: '', skin: '', files: null, src: '', ...o });
+const C = (name, dark, accent, accent2, base, o) => ({ name: $t(name), dark, accent, accent2, base, blur: 16, move: true, focus: 'anillo', panel: 'plano', radius: 12, font: 'redonda', wall: 'liso', ink: '', paper: '', sound: '', files: null, src: '', ...o });
 export const CONSOLES = {
-  'c-cinta':    C('Cinta de cromo',   true,  '#ff8a3c', '#f2e3c2', '#24272e', { skin: 'cinta', wall: 'metal', panel: 'relieve', font: 'tecnica', radius: 7, home: 's-cinta', sound: 'consola', focus: 'borde' }),
-  'c-estuche':  C('Estuche',          false, '#a5462a', '#2f6b5c', '#cdb68f', { skin: 'estuche', wall: 'lona', panel: 'perla', radius: 14, home: 's-estuche', sound: 'madera', focus: 'borde', ink: '#2e2217', paper: '#f6ecd9' }),
-  'c-dial':     C('Radio de mesa',    true,  '#ffb84d', '#e9dcc0', '#54341d', { skin: 'dial', wall: 'madera', panel: 'relieve', radius: 9, home: 's-dial', sound: 'madera', focus: 'brillo' }),
-  'c-billetes': C('Billetes',         false, '#c2402f', '#24566b', '#efe4cd', { skin: 'billetes', wall: 'puntos', panel: 'plano', font: 'neutra', radius: 4, home: 's-billetes', sound: 'consola', focus: 'borde', ink: '#2b241c', paper: '#fffaf0' }),
-  'c-mapa':     C('Mapa del tesoro',  false, '#a03322', '#3f7d88', '#ecd6a6', { skin: 'mapa', wall: 'carta', panel: 'marco', font: 'redonda', radius: 8, home: 's-mapa', sound: 'madera', focus: 'borde', ink: '#4a2c12', paper: '#fbf0d3' }),
-  'c-salon':    C('Noche de máquinas', true, '#ff3ea5', '#35e0ff', '#160b2c', { skin: 'salon', wall: 'moqueta', panel: 'cristal', radius: 10, home: 's-salon', sound: 'pixel', focus: 'brillo' }),
-  'c-terminal': C('Terminal',         true,  '#5dffa0', '#c8ffdf', '#04140c', { skin: 'terminal', wall: 'barrido', panel: 'plano', font: 'mono', radius: 2, home: 's-terminal', sound: 'pixel', focus: 'relleno', ink: '#c9f7da' }),
-  'c-cajon':    C('Caja de discos',   true,  '#e8b04a', '#d5694a', '#3c2718', { skin: 'cajon', wall: 'tablas', panel: 'relieve', radius: 8, home: 's-cajon', sound: 'madera', focus: 'borde' }),
-  'c-mosaico':  C('Mosaico',          false, '#1f3bd1', '#ff5a36', '#f1ece2', { skin: 'mosaico', wall: 'formas', panel: 'plano', radius: 4, home: 's-mosaico', sound: 'canal', focus: 'borde', ink: '#1d1a16', paper: '#ffffff' }),
-  'c-metro':    C('Línea 3',          false, '#0b8f5c', '#f2a200', '#eef1f4', { skin: 'metro', wall: 'plano', panel: 'plano', font: 'neutra', radius: 6, home: 's-metro', sound: 'canal', focus: 'borde', ink: '#20252d', paper: '#ffffff' }),
-  'c-constelacion': C('Constelaciones', true, '#9fb4ff', '#ffd98a', '#0d1338', { wall: 'constelacion', panel: 'cristal', radius: 22, home: 'orbita', sound: 'cristal', focus: 'brillo' }),
-  'c-papel':    C('Papel plegado',    false, '#c8453d', '#2f7f9e', '#efe3d6', { wall: 'papel', panel: 'perla', radius: 10, home: 'tablero', sound: 'burbuja', focus: 'anillo', ink: '#33261f', paper: '#fffaf4' }),
-  'c-dunas':    C('Dunas',            false, '#a33c22', '#ffcf7a', '#f0b98a', { wall: 'dunas', panel: 'cristal', radius: 20, home: 'iconos', sound: 'madera', focus: 'anillo', ink: '#43190c', paper: '#fff0df' }),
-  'c-lluvia':   C('Lluvia de neón',   true,  '#ff4fa0', '#3fd0ff', '#0d1424', { skin: 'lluvia', wall: 'lluvia', panel: 'cristal', font: 'tecnica', radius: 12, home: 'menu', sound: 'cristal', focus: 'brillo' }),
-  'c-azulejo':  C('Azulejo',          false, '#1f4fa8', '#e0a72e', '#eef3f8', { wall: 'azulejo', panel: 'marco', font: 'neutra', radius: 4, home: 'doble', sound: 'canal', focus: 'borde', ink: '#16294d', paper: '#ffffff' }),
-  'c-acuario':  C('Acuario',          true,  '#ffb25e', '#4fe0d0', '#0a4560', { wall: 'agua', panel: 'cristal', radius: 24, home: 'iconos', sound: 'burbuja', focus: 'anillo' }),
+  'c-nes':    C('NES',              false, '#b3122a', '#4b494c', '#d3d0cb', { skin: 'nes', wall: 'crt', font: 'neutra', radius: 4, home: 's-mini', sound: 'pixel', focus: 'borde', ink: '#1d1b1e', paper: '#eeece7' }),
+  'c-snes':   C('Super Nintendo',   false, '#4b3f9e', '#c8364a', '#cfccda', { skin: 'snes', wall: 'botones', panel: 'relieve', font: 'neutra', radius: 9, home: 's-mini', sound: 'burbuja', focus: 'borde', ink: '#1b1a26', paper: '#f1f0f6' }),
+  'c-n64':    C('Nintendo 64',      true,  '#ffd23a', '#2fb45c', '#15182c', { skin: 'n64', wall: 'bloques', panel: 'relieve', radius: 12, home: 's-n64', sound: 'burbuja' }),
+  'c-gc':     C('GameCube',         true,  '#b9a7ff', '#3cf27f', '#07070d', { skin: 'gc', wall: 'cubos', panel: 'cristal', font: 'neutra', radius: 10, home: 's-gc', sound: 'cristal', focus: 'borde' }),
+  'c-wii':    C('Wii',              false, '#1a9fd4', '#8794a0', '#eceff1', { skin: 'wii', wall: 'lineas', panel: 'perla', radius: 20, home: 'canales', sound: 'canal', ink: '#3d454f', paper: '#ffffff' }),
+  'c-switch': C('Nintendo Switch',  false, '#0a7fc4', '#e60012', '#ebebeb', { skin: 'switch', wall: 'liso', font: 'neutra', radius: 3, home: 'fila', sound: 'consola', focus: 'borde', ink: '#2d2d2d', paper: '#ffffff' }),
+  'c-gb':     C('Game Boy',         false, '#1f4a1c', '#4c6b1e', '#9caf36', { skin: 'gb', wall: 'lcd', font: 'pixel', radius: 4, home: 's-gb', sound: 'pixel', focus: 'relleno', ink: '#14300f', paper: '#aebf4c' }),
+  'c-ds':     C('Nintendo DS',      false, '#2f67c9', '#e0603a', '#f1f2f6', { skin: 'ds', wall: 'cuadros', panel: 'marco', font: 'pixel', radius: 6, home: 's-ds', sound: 'consola', focus: 'esquinas', ink: '#23252d', paper: '#ffffff' }),
+  'c-3ds':    C('Nintendo 3DS',     false, '#0c8aa5', '#cf2838', '#e4e6eb', { skin: '3ds', wall: 'crema', panel: 'relieve', radius: 18, home: 's-3ds', sound: 'canal', ink: '#3c414b', paper: '#f7f8fa' }),
+  'c-ps1':    C('PlayStation',      true,  '#34cfd6', '#8a5bff', '#1722a8', { skin: 'ps1', wall: 'figuras', panel: 'relieve', font: 'neutra', radius: 5, home: 's-ps1', sound: 'consola', focus: 'borde' }),
+  'c-psone':  C('PS one',           false, '#5b2ea6', '#c8102e', '#a9adb8', { skin: 'psone', wall: 'losetas', panel: 'relieve', font: 'neutra', radius: 5, home: 's-psone', sound: 'consola', focus: 'borde', ink: '#17171d', paper: '#d9dce3' }),
+  'c-ps2':    C('PlayStation 2',    true,  '#62c4ff', '#7a6bff', '#03040c', { skin: 'ps2', wall: 'niebla', panel: 'cristal', font: 'neutra', radius: 4, home: 's-ps2', sound: 'cristal', focus: 'brillo' }),
+  'c-psp':    C('PSP',              true,  '#ffffff', '#ffd37a', '#1a62b0', { skin: 'psp', wall: 'ondas', panel: 'cristal', font: 'neutra', radius: 6, home: 'cruz', sound: 'consola', focus: 'brillo' }),
+  'c-md':     C('Mega Drive',       true,  '#ff4a42', '#3f62f0', '#0b1046', { skin: 'md', wall: 'malla', font: 'neutra', radius: 3, home: 's-md', sound: 'consola', focus: 'borde' }),
+  'c-saturn': C('Saturn',           true,  '#3cf27f', '#19c9de', '#0a0f38', { skin: 'saturn', wall: 'estrellas', panel: 'cristal', font: 'tecnica', radius: 12, home: 's-saturn', sound: 'cristal', focus: 'brillo' }),
+  'c-dc':     C('Dreamcast',        false, '#c9590a', '#2a9fd0', '#d9effa', { skin: 'dc', wall: 'espiral', panel: 'perla', radius: 22, home: 's-dc', sound: 'canal', ink: '#1d3f5c', paper: '#ffffff' }),
 };
 export const BUILTIN = { ...PRESETS, ...CONSOLES };
 export const VIEWS = { carrusel: $t('Carrusel'), vitrina: $t('Destacado'), estante: $t('Estantería'), lomos: $t('Lomos') };
@@ -71,7 +71,8 @@ export function loadProfile() { let raw = null; try { raw = call('loadProfile') 
   if (s.v < 4) { if (CONSOLES[s.theme?.id]) s.theme = { id: s.theme.id, ...CONSOLES[s.theme.id] }; s.v = 4; }
   if (s.v < 5) { if (PRESETS[s.theme?.id]) s.theme = { id: s.theme.id, ...PRESETS[s.theme.id] }; s.v = 5; }
   if (s.v < 6) { if (s.home?.icons === 'color') s.home.icons = 'real'; s.v = 6; }
-  if (s.v < 7) { const i = s.home?.icons; if (i && i !== 'real') Object.assign(s.home, { icons: 'color', fondo: { acento: 'tema', linea: 'nada' }[i] || 'consola' }); s.v = 7; } const p = merge(DEF(), s); if (s.theme) p.theme = { ...BLANCO, ...s.theme }; if (s.estante?.v === 2 || s.estante?.all?.peg?.length) p.estante = { v: 2, all: { ...vacio(), ...s.estante.all }, sys: s.estante.sys || {} }; if (!Array.isArray(p.pages) || !p.pages.length) p.pages = DEF().pages; return p; } catch { return DEF(); } }
+  if (s.v < 7) { const i = s.home?.icons; if (i && i !== 'real') Object.assign(s.home, { icons: 'color', fondo: { acento: 'tema', linea: 'nada' }[i] || 'consola' }); s.v = 7; } const p = merge(DEF(), s); if (s.theme) p.theme = { ...BLANCO, ...s.theme }; if (s.estante?.v === 2 || s.estante?.all?.peg?.length) p.estante = { v: 2, all: { ...vacio(), ...s.estante.all }, sys: s.estante.sys || {} }; if (!Array.isArray(p.pages) || !p.pages.length) p.pages = DEF().pages;
+  if (/^c-/.test(p.theme.id) && !CONSOLES[p.theme.id]) p.theme = DEF().theme; if (p.home.layout !== 'auto' && !LAYOUTS[p.home.layout]) p.home.layout = 'auto'; return p; } catch { return DEF(); } }
 let timer; export const escribe = p => { clearTimeout(timer); const s = JSON.stringify(p); try { localStorage.setItem('bifrost', s); } catch {} call('saveProfile', s); };
 export function saveProfile(p) { clearTimeout(timer); timer = setTimeout(() => { const s = JSON.stringify(p); try { localStorage.setItem('bifrost', s); } catch {} call('saveProfile', s); }, 250); }
 export const resetProfile = DEF;

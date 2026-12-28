@@ -85,13 +85,13 @@ Text must be easy to read on the background and on the panels. The checker warns
 | `focus` | `anillo` `borde` `esquinas` `brillo` `relleno` |
 | `radius` | How round the corners are, from `0` to `30` |
 | `blur` | Glass blur, from `0` to `40` |
-| `skin` | Details of an illustrated theme: `cinta` `estuche` `dial` `billetes` `mapa` `salon` `terminal` `cajon` `mosaico` `metro` `lluvia` |
+| `skin` | Details of one console: `nes` `snes` `n64` `gb` `md` `saturn` `dc` `ps1` `psone` `ps2` `psp` `gc` `wii` `ds` `3ds` `switch` |
 
 ### Background (`wall`)
 
 | Field | What it is |
 |---|---|
-| `type` | `seda` `foco` `horizonte` `franjas` `grano` `aurora` `puntos` `rejilla` `olas` `burbujas` `aero` `liso` `constelacion` `dunas` `lluvia` `agua` `papel` `azulejo` `carta` `madera` `tablas` `lona` `metal` `moqueta` `barrido` `formas` `plano`, `arte` (the game’s cover) or `imagen` (your own) |
+| `type` | `seda` `foco` `horizonte` `franjas` `grano` `aurora` `puntos` `rejilla` `olas` `burbujas` `aero` `liso` `ondas` `lineas` `cuadros` `cubos` `niebla` `espiral` `figuras` `estrellas` `bloques` `botones` `malla` `crt` `lcd` `losetas` `crema`, `arte` (the game’s cover) or `imagen` (your own) |
 | `top` | Image for the top screen |
 | `bottom` | Image for the bottom screen |
 | `move` | `false` to keep the background still |
@@ -105,24 +105,32 @@ With a single image, it’s used on both screens. On a single-screen console or 
 | `cine` | The selected game full screen and rows of covers. This is the default |
 | `tablero` | Widgets of different sizes |
 | `iconos` | A grid of icons that scrolls sideways |
+| `canales` | Twelve tiles per page, with the clock below |
+| `cruz` | Categories across and contents down |
+| `fila` | A row of large games |
 | `doble` | Large panels to tap |
 | `menu` | A title screen with a list |
+| `cubo` | A cube you turn with the D-pad |
 | `orbita` | Your last game in the centre and everything else around it |
 
-You can also use the illustrated menus. They look best with their own `skin` and background:
+You can also use the menus that imitate each console’s own. They look best with the background and `skin` of the same console:
 
-| Option | What it’s like | `wall` and `skin` |
+| Option | Console | `wall` and `skin` |
 |---|---|---|
-| `s-cinta` | A tape and its keys | `metal`, `cinta` |
-| `s-estuche` | Your cartridges in a carry case | `lona`, `estuche` |
-| `s-dial` | Tune in to whatever you want | `madera`, `dial` |
-| `s-billetes` | A book of tickets | `puntos`, `billetes` |
-| `s-mapa` | An island to explore | `carta`, `mapa` |
-| `s-salon` | A row of arcade machines | `moqueta`, `salon` |
-| `s-terminal` | Everything by command | `barrido`, `terminal` |
-| `s-cajon` | Flip through the sleeves | `tablas`, `cajon` |
-| `s-mosaico` | Blocks of colour | `formas`, `mosaico` |
-| `s-metro` | Your games are stops | `plano`, `metro` |
+| `s-ps1` | PlayStation | `figuras`, `ps1` |
+| `s-psone` | PS one | `losetas`, `psone` |
+| `s-ps2` | PlayStation 2 | `niebla`, `ps2` |
+| `s-saturn` | Saturn | `estrellas`, `saturn` |
+| `s-dc` | Dreamcast | `espiral`, `dc` |
+| `s-md` | Mega Drive Mini | `malla`, `md` |
+| `s-mini` | NES or Super Nintendo Classic Mini | `crt` and `nes`, or `botones` and `snes` |
+| `s-n64` | Nintendo 64 | `bloques`, `n64` |
+| `s-gc` | GameCube | `cubos`, `gc` |
+| `s-gb` | Game Boy | `lcd`, `gb` |
+| `s-ds` | Nintendo DS | `cuadros`, `ds` |
+| `s-3ds` | Nintendo 3DS | `crema`, `3ds` |
+
+PSP uses `cruz` with `ondas`; Wii, `canales` with `lineas`; Switch, `fila` with `liso`.
 
 Anyone using your theme can pick another layout in the Workshop.
 
@@ -186,5 +194,5 @@ Others add it in **Shop, Add a community catalogue**. Your themes will show up n
 ## Before you publish
 
 - Use images, sounds and fonts that are yours or that you have permission for, and say whose they are in `description`.
-- Don’t copy a console’s menu, nor logos, sounds or art from a game: you may be asked to take the theme down.
+- Taking inspiration from a console is fine. Copying its logos, its sounds or a game’s art may get you asked to take the theme down.
 - Look at it on both screens and move around with the D-pad: the selection must always be visible. Also try the text size at **Huge** and, if you can, a single screen: on a computer that’s `http://localhost:5178/solo.html`.

@@ -18,7 +18,7 @@ Hecho para la AYN Thor. También funciona en consolas de una pantalla y en móvi
 - **35 consolas modeladas en 3D**, con sus colores, regiones y ediciones especiales. Al abrir un juego, el cartucho o el disco entra en su consola como en la real.
 - **Cartucho o carátula, tú eliges.** Gíralos con el dedo o con el stick derecho, abre la caja y lee el manual.
 - **29 temas**, claros y oscuros, cada uno con su menú, su fondo y sus sonidos, y una tienda con otros 12. Cambia el color, la letra y el diseño del inicio, o [crea tu propio tema](web/themes/GUIA.md).
-- **Una estantería que decoras tú**, con mandos, consolas, pegatinas y fotos.
+- **Una estantería que decoras tú**, con mandos, consolas, pegatinas y fotos: toca un hueco y elige, o arrastra las cosas a su sitio.
 - **Menú de pausa dentro del juego**: seguir, hacer una captura, guardar y cargar estados (RetroArch) o volver al inicio y dejar el juego esperando.
 - **RetroAchievements**, «Jugando a…» en tu perfil de Discord y carátulas de SteamGridDB o ScreenScraper, si conectas tus cuentas.
 - **Sorpréndeme**, una ruleta para cuando no sabes a qué jugar.
@@ -27,18 +27,20 @@ Hecho para la AYN Thor. También funciona en consolas de una pantalla y en móvi
 
 ![Los cartuchos en la pantalla de arriba y la biblioteca en la de abajo](docs/cartridges.webp)
 
-![Una vitrina con cartuchos, un mando y una consola](docs/shelf.webp)
+![Decorando la estantería: arriba, cómo queda; abajo, el editor](docs/shelf.webp)
 
 ## Temas
 
-![Ocho de los temas: Aero, Línea 3, Acuario, Mapa del tesoro, Terminal, Lluvia de neón, Cinta de cromo y Azulejo](docs/themes.webp)
+![Ocho de los temas, desde Aero hasta los inspirados en el menú de cada consola](docs/themes.webp)
 
 ## Instalar
 
-1. En tu consola, descarga `Klak-1.0.apk` de [Releases](https://github.com/ruth-mrs/klak/releases/latest) y ábrelo. Android pedirá permiso para instalar aplicaciones de ese origen.
+1. En tu consola, descarga `Klak-1.1.apk` de [Releases](https://github.com/ruth-mrs/klak/releases/latest) y ábrelo. Android pedirá permiso para instalar aplicaciones de ese origen.
 2. La guía de bienvenida te pide la carpeta de juegos: la que tiene una subcarpeta por consola (`snes`, `gba`, `ps2`…), como en ES-DE.
 3. En **Ajustes › Emuladores**, revisa con qué se abre cada consola. Klak elige uno que ya tengas.
 4. Si te convence, ponlo como pantalla de inicio desde los ajustes de Android.
+
+Klak necesita Android 8 y WebView del sistema Android 105 o posterior. El que trae la AYN Thor (109) vale.
 
 Klak no incluye juegos, BIOS ni emuladores. Abre tus archivos con los emuladores que tú instales.
 
@@ -104,12 +106,12 @@ Si añades o quitas un `import` en `web/js`, ejecuta `node tools/precarga.mjs`. 
 
 ## Colaborar
 
-Es la primera versión pública. Si algo falla, [abre una incidencia](https://github.com/ruth-mrs/klak/issues) y di qué aparato tienes, qué versión de Android y qué estabas haciendo. Las correcciones de traducciones y los temas nuevos son muy bienvenidos.
+Si algo falla, [abre una incidencia](https://github.com/ruth-mrs/klak/issues) y di qué aparato tienes, qué versión de Android y qué estabas haciendo. Las correcciones de traducciones y los temas nuevos son muy bienvenidos.
 
 ## Licencia y aviso legal
 
 Klak es software libre con licencia [GNU GPL 3.0](LICENSE), sin ninguna garantía. Las piezas de otras personas que usa, con sus licencias, están en [`licenses/`](licenses/).
 
-Klak es un proyecto de aficionados. No tiene relación con Nintendo, Sony, Sega, Microsoft, Atari, SNK, NEC, Bandai, VTech, AYN ni ninguna otra empresa, y ninguna lo patrocina ni lo ha aprobado. Los nombres de consolas, juegos y servicios son marcas de sus dueños y solo se usan para decir con qué funciona la aplicación. Los juegos y las carátulas que salen en el vídeo son de sus dueños: no forman parte de Klak ni de este repositorio. Lee el [aviso completo](web/legal/aviso.md).
+Klak es un proyecto de aficionados. No tiene relación con Nintendo, Sony, Sega, Microsoft, Atari, SNK, NEC, Bandai, VTech, AYN ni ninguna otra empresa, y ninguna lo patrocina ni lo ha aprobado. Los nombres y los logotipos de consolas, juegos y servicios son marcas de sus dueños y solo se usan para reconocer cada consola y decir con qué funciona la aplicación. Los juegos y las carátulas que salen en el vídeo son de sus dueños: no forman parte de Klak ni de este repositorio. Lee el [aviso completo](web/legal/aviso.md).
 
 Si tienes derechos sobre algo que aparece aquí y quieres que se cambie o se retire, [abre una incidencia](https://github.com/ruth-mrs/klak/issues).

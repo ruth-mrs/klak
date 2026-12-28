@@ -87,6 +87,7 @@ let antes = ahora(); export function tic() { const d = ahora() - antes, s = app.
 
 on('pausa-hola', () => { const s = app.ui.playing; if (!s) { send('pausa', null); if (native) call('goHome'); return; } para(s); s.pausa = true; s.pide = null; s.f = 'seguir'; s.foto = !!call('hasShot'); s.guardada = false; app.ui.libre = !!(native && app.P.freeBottom && /^(nds|3ds)$/.test(juego(s)?.sys)); luz(false); play('abrir'); panel(); pinta(); });
 on('pausa-toca', id => hace(id)); on('captura', () => { const s = app.ui.playing; if (s?.pausa && !s.foto) { s.foto = true; pinta(); } });
+on('lejos', () => { const s = app.ui.playing; if (!s || s.pausa) return; para(s); s.pausa = true; s.pide = null; s.f = 'seguir'; panel(); }); on('seguir', () => { if (app.ui.playing?.pausa) hace('seguir'); });
 on('fuera', () => { const s = app.ui.playing; if (!s) return; s.fuera = true; para(s); send('pause', false); send('home'); app.pushTop(); }); on('inicio', alInicio); on('fin', () => acaba());
 on('boton', () => { llave(true); if (app.ui.modal === 'boton' || app.ui.tab === 'ajustes') app.render(); });
 on('tecla', d => { if (!esperando) return; if (!d?.ok) return toast($t('Ese lo usan los juegos: prueba con otro')); llave(true); conf().boton = tecla.button; esperando = false; app.save(); play('ok'); app.render(); });

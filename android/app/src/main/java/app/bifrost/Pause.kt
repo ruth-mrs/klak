@@ -5,10 +5,12 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.ActivityOptions
+import android.content.BroadcastReceiver
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
@@ -43,8 +45,11 @@ class PauseActivity : ScreenActivity() {
     override val page = "pausa.html"
     override fun onCreate(state: Bundle?) { Hub.pause = this; super.onCreate(state); web.setBackgroundColor(Color.TRANSPARENT) }
     // Si se va a otra parte, el menú no se queda abierto. Con la pantalla apagada sí: al encenderla, la partida sigue en pausa.
-    override fun onStop() { super.onStop(); if (!isFinishing && getSystemService(PowerManager::class.java).isInteractive) finish() }
-    override fun onDestroy() { if (Hub.pause === this) { Hub.pause = null; Album.now = null }; super.onDestroy() }
+    override fun onStop() { super.onStop(); if (!isFinishing && getSystemService(PowerManager::class.java).isInteractive) { Game.menuGone = SystemClock.elapsedRealtime(); finish() } }
+    // Deja de contar en cuanto se cierra: con un juego dibujando sin parar, Android puede tardar segundos en llamar a onDestroy y, mientras, no se podría volver a pausar.
+    override fun finish() { suelta(); super.finish() }
+    override fun onDestroy() { suelta(); super.onDestroy() }
+    private fun suelta() { if (Hub.pause === this) { Hub.pause = null; Album.now = null } }
 }
 
 /** La partida en curso: abrir la pausa, seguir, ir al inicio y cerrar. Todo se llama desde el hilo principal. */
@@ -57,14 +62,32 @@ object Game {
     private var clean = false
     private val now get() = SystemClock.elapsedRealtime()
     val justLeft get() = now - leaving < 2000
+    /** Se ha salido al escritorio o a la lista de recientes: detrás del menú puede no estar el juego, así que para seguir hay que traerlo. */
+    private var away = false
 
     fun started(pkg: String?, both: Boolean) {
         val old = Launcher.last; val wasOut = Hub.out
-        main.removeCallbacksAndMessages(null)
+        main.removeCallbacksAndMessages(null); away = false; watch()
         Launcher.last = pkg; Hub.both = both; Hub.out = false; Hub.playing = true; leaving = now
         // Había otro juego en pausa y ya se ha avisado de que se cerraría.
         if (wasOut && old != null && old != pkg) main.postDelayed({ Hub.top?.let { kill(it, old) } }, 1500)
     }
+
+    /** Con la consola muy ocupada, Android no espera a que se le conteste y atiende él también el botón Inicio: el escritorio acaba encima del menú o de la biblioteca. No deja abrir nada hasta medio segundo después; entonces se pone delante lo que tocaba. */
+    // El aviso de Android puede tardar varios segundos en llegar si el hilo principal está parado. Una pulsación que se le deja a él no cuenta.
+    var homeAt = 0L
+    /** El menú se ha cerrado solo porque algo lo ha tapado. */
+    var menuGone = 0L
+    fun homeKey(c: Context, late: Boolean) {
+        homeAt = now
+        if (Hub.pause != null || late && now - menuGone < 1500) toLibrary() else if (!late) pause(c)
+        if (late) slipped(c)
+    }
+    private val again = Runnable {
+        val c = PauseKeys.self ?: Hub.top; val t = Hub.top
+        if (Hub.playing && c != null) { if (!Hub.out) { if (Hub.pause == null) { opening = 0; pause(c) } } else if (t != null && !t.shown) Launcher.startOnTop(t, Intent(t, TopActivity::class.java)) }
+    }
+    private fun slipped(c: Context) { homeAt = 0; if (isLauncher(c)) return; if (Hub.out) clean = false else away = true; main.removeCallbacks(again); main.postDelayed(again, 700) }
 
     fun pause(c: Context) {
         if (!Hub.playing || Hub.pause != null || now - opening < 900) return
@@ -75,33 +98,35 @@ object Game {
         }
         // La foto se hace antes de poner el menú encima. Si el juego ya no se ve, vale la anterior.
         val keys = PauseKeys.self
-        if (keys != null && !Hub.out) keys.shot { go() } else { if (!Hub.out) Album.now = null; go() }
+        if (keys != null && !Hub.out && !away) keys.shot { go() } else { if (!Hub.out) Album.now = null; go() }
     }
 
     /** Vuelve al juego y, cuando ya está delante, hace lo que se haya pedido. */
     fun resume(then: (() -> Unit)? = null) {
-        val t = Hub.top; val wasOut = Hub.out
-        leaving = now; Hub.out = false; Hub.playing = true
+        val t = Hub.top; val wasOut = Hub.out; val lost = !wasOut && (away || Hub.pause == null); away = false
+        leaving = now; Hub.out = false; Hub.playing = true; main.removeCallbacks(again)
         if (wasOut && t != null) {
             if (Hub.both) Hub.bottom?.let { Hub.freedBottom = true; it.moveTaskToBack(true) }
             val moved = clean && t.moveTaskToBack(true)
             Hub.pause?.finish()
             if (!moved) Launcher.toFront(t)
             else main.postDelayed({ if (t.shown && Hub.playing && !Hub.out && Hub.pause == null) { leaving = now; Launcher.toFront(t) } }, 900)
-        } else Hub.pause?.finish()
-        if (then != null) main.postDelayed({ if (Hub.playing && !Hub.out) then() }, if (wasOut) 1100 else 500)
+        } else { Hub.pause?.finish(); if (lost) (t ?: Hub.bottom)?.let { Launcher.toFront(it) } }
+        if (then != null) main.postDelayed({ if (Hub.playing && !Hub.out) then() }, if (wasOut || lost) 1100 else 500)
     }
 
     /** El juego se queda en pausa detrás y se ve la biblioteca. */
     fun home() {
         val t = Hub.top ?: return
-        if (!Hub.out) { clean = true; Hub.out = true; Launcher.startOnTop(t, Intent(t, TopActivity::class.java)) }
+        if (!Hub.out) { clean = !away; Hub.out = true; Launcher.startOnTop(t, Intent(t, TopActivity::class.java)) }
         Hub.pause?.finish()
     }
 
     /** La pantalla de arriba vuelve a verse con una partida abierta. `asked`: ha pulsado Inicio o el icono; si no, lo que había delante se ha cerrado. */
     fun returned(t: TopActivity, asked: Boolean) {
-        if (!Hub.playing || Hub.out) return
+        if (!Hub.playing) return
+        // Ya se estaba en la biblioteca con el menú encima, y se ha pulsado Inicio otra vez o se ha vuelto desde otra aplicación.
+        if (Hub.out) { if (asked || Hub.pause == null) { Hub.pause?.finish(); Hub.event("inicio") }; return }
         // Recién lanzado aún no se sabe: se vuelve a mirar cuando el emulador ha tenido tiempo de aparecer.
         if (justLeft) { main.postDelayed({ if (t.shown) returned(t, asked) }, 2100); return }
         val launcher = isLauncher(t)
@@ -109,9 +134,26 @@ object Game {
         if (launcher && !asked) { Hub.playing = false; Hub.event("fin"); return }
         // Si se ha vuelto desde la lista de recientes, entre medias queda el escritorio: apartarse no basta, hay que traer el emulador.
         Hub.out = true; clean = launcher
-        // Con el menú ya abierto, otra pulsación de Inicio lleva a la biblioteca.
         if (asked && Hub.pause == null) { Hub.event("fuera"); pause(t) } else { Hub.pause?.finish(); Hub.event("inicio", JSONObject().put("duda", !asked && !launcher)) }
     }
+    /** Inicio con el menú ya abierto: a la biblioteca. */
+    fun toLibrary() { if (Hub.playing && !Hub.out) { home(); Hub.event("inicio") } }
+
+    /** Android avisa a las aplicaciones de que se ha pulsado Inicio o Recientes, sin decir nada más. */
+    private var watching = false
+    private fun watch() {
+        val c = (Hub.top ?: Hub.bottom)?.applicationContext ?: return; if (watching) return; watching = true
+        val r = object : BroadcastReceiver() {
+            override fun onReceive(x: Context, i: Intent) {
+                val why = i.getStringExtra("reason"); if (Hub.playing && why == "homekey" && now - homeAt < 8000) return slipped(c)
+                if (!Hub.playing || Hub.out || why != "homekey" && why != "recentapps") return
+                away = true; if (why == "homekey" && !isLauncher(c)) Hub.event("lejos")
+            }
+        }
+        @Suppress("DEPRECATION") val f = IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS)
+        if (Build.VERSION.SDK_INT >= 33) c.registerReceiver(r, f, Context.RECEIVER_EXPORTED) else @Suppress("UnspecifiedRegisterReceiverFlag") c.registerReceiver(r, f)
+    }
+
     /** Se ha abierto otra cosa encima de la biblioteca: el juego ya no está justo detrás. */
     fun covered(c: Context) { if (Hub.out && Hub.pause == null && c.getSystemService(PowerManager::class.java).isInteractive) clean = false }
 
@@ -149,9 +191,15 @@ class PauseKeys : AccessibilityService() {
             if (press && e.repeatCount == 0) { eaten += k; val ok = k !in GAME; if (ok) { learning = false; button = "k:$k"; refresh() }; Hub.event("tecla", JSONObject().put("ok", ok)) }
             return true
         }
-        if (!Hub.playing || Hub.out || Hub.pause != null) { down.clear(); main.removeCallbacks(open); return false }
+        if (!Hub.playing || Hub.out) { if (k == KeyEvent.KEYCODE_HOME) Game.homeAt = 0; down.clear(); main.removeCallbacks(open); return false }
         val single = when { button == "home" -> KeyEvent.KEYCODE_HOME; button.startsWith("k:") -> button.drop(2).toIntOrNull(); else -> null }
-        if (single != null) { if (k != single || !press) return false; eaten += k; if (e.repeatCount == 0) Game.pause(this); return true }
+        if (k == KeyEvent.KEYCODE_HOME && single == k && press && e.repeatCount == 0 && SystemClock.uptimeMillis() - e.eventTime > 450) { eaten += k; Game.homeKey(this, true); return true }
+        // Con el menú abierto, el mismo botón lo cierra; Inicio lleva a la biblioteca en vez de sacar al escritorio.
+        if (Hub.pause != null) {
+            down.clear(); main.removeCallbacks(open); if (single == null || k != single || !press) return false
+            eaten += k; if (e.repeatCount == 0) { if (k == KeyEvent.KEYCODE_HOME) Game.homeKey(this, false) else Hub.event("seguir") }; return true
+        }
+        if (single != null) { if (k != single || !press) return false; eaten += k; if (e.repeatCount == 0) { if (k == KeyEvent.KEYCODE_HOME) Game.homeKey(this, false) else Game.pause(this) }; return true }
         // Las combinaciones no se le quitan al juego: solo se miran.
         if (press && e.repeatCount > 0) return false
         if (press) down += k else down -= k
