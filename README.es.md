@@ -35,7 +35,7 @@ Hecho para la AYN Thor. También funciona en consolas de una pantalla y en móvi
 
 ## Instalar
 
-1. En tu consola, descarga `Klak-1.0.apk` de [Releases](https://github.com/ruth-mrs/klak/releases/latest) y ábrelo. Android pedirá permiso para instalar aplicaciones de ese origen.
+1. En tu consola, descarga `Klak-1.0.1.apk` de [Releases](https://github.com/ruth-mrs/klak/releases/latest) y ábrelo. Android pedirá permiso para instalar aplicaciones de ese origen.
 2. La guía de bienvenida te pide la carpeta de juegos: la que tiene una subcarpeta por consola (`snes`, `gba`, `ps2`…), como en ES-DE.
 3. En **Ajustes › Emuladores**, revisa con qué se abre cada consola. Klak elige uno que ya tengas.
 4. Si te convence, ponlo como pantalla de inicio desde los ajustes de Android.

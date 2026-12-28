@@ -45,7 +45,7 @@ export class Stage {
   fila() {
     const s = this.s, n = s.list.length, at = Math.min(Math.max(s.index, 0), n - 1); if (!n) return []; const X = new Float32Array(n), M = i => { const g = s.list[i], z = this.items.get(g.id)?.obj?.userData.size || cajaDe(g.sys).boxSize; return [z, escala(z, s.real)]; }, t = i => { const [z, k] = M(i); return z[2] * k + .014; };
     const [z, k] = M(at), medio = (z[0] * .9 + z[2] * .42) * k / 2 * 1.08 + .12, tope = Math.max(0, 3.42 - medio); let a = medio + z[2] * k * .4, b = medio;
-    const total = s.total ?? n, de = s.desde || 0, O = this.mu.entre(total), mete = (j, lado, d) => { let w = 0; const l = O.get(de + j); if (l) for (const o of lado < 0 ? l.toReversed() : l) { o.lx = lado * (d + w + o.w / 2 + .06); w += o.w + .12; } return w; }; for (const o of this.mu.obj.values()) o.lx = null;
+    const total = s.total ?? n, de = s.desde || 0, O = this.mu.entre(total), mete = (j, lado, d) => { let w = 0; const l = O.get(de + j); if (l) for (const o of lado < 0 ? [...l].reverse() : l) { o.lx = lado * (d + w + o.w / 2 + .06); w += o.w + .12; } return w; }; for (const o of this.mu.obj.values()) o.lx = null;
     for (let i = at - 1; i >= 0; i--) { a += mete(i + 1, -1, a); const e = t(i); X[i] = -a - e / 2; a += e; } for (let i = at + 1; i < n; i++) { b += mete(i, 1, b); const e = t(i); X[i] = b + e / 2; b += e; } if (de + n >= total) b += mete(n, 1, b);
     const v = a + b <= MEDIA * 2 ? (a - b) / 2 : a < MEDIA ? Math.max(-tope, a - MEDIA) : b < MEDIA ? Math.min(tope, MEDIA - b) : 0; X[at] = 0; for (const o of this.mu.obj.values()) if (o.lx != null) o.lx += v; return X.map(x => x + v);
   }

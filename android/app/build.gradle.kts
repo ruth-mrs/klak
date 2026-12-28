@@ -10,7 +10,7 @@ android {
     namespace = "app.bifrost"
     compileSdk = 37
     defaultConfig {
-        applicationId = "app.bifrost.publica"; minSdk = 26; targetSdk = 34; versionCode = 19; versionName = "1.0"
+        applicationId = "app.bifrost.publica"; minSdk = 26; targetSdk = 34; versionCode = 20; versionName = "1.0.1"
         manifestPlaceholders["nombre"] = "Klak"
         buildConfigField("String", "NOMBRE", "\"Klak\"")
     }
