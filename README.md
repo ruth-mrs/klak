@@ -103,8 +103,27 @@ If you add or remove an `import` in `web/js`, run `node tools/precarga.mjs`. To 
 | `web/themes/` | Shop themes and the [guide to making one](web/themes/GUIDE.md) |
 | `android/` | The Android app, in Kotlin: both screens, controller, folder scanning, emulators and the pause menu |
 | `tools/` | Scripts to refresh thumbnails, image lists and translations |
+| `tests/` | The end-to-end tests |
 
 The code comments are in Spanish.
+
+## Run the tests
+
+You need Node 22 or later. The first test opens every screen in a Chromium browser and checks for cut-off text, buttons you can't reach, broken images and errors. Use version 109 to see what the AYN Thor sees:
+
+```
+node tests/web.mjs <path to chrome> <output folder>
+```
+
+The second one plays through the pause menu on an Android emulator with two simulated screens. A dummy game stands in for RetroArch and melonDS. Create an Android 13 emulator from an AOSP image (one without Google Play), start it, build Klak with `./gradlew assembleDebug` and run:
+
+```
+bash tests/android/compila.sh <games folder>
+node tests/android/prepara.mjs android/app/build/outputs/apk/debug/app-debug.apk <games folder>
+node tests/android/pausa.mjs <output folder>
+```
+
+`prepara.mjs` reinstalls Klak and changes Android settings, so it refuses to run on a real device. Both tests save screenshots and a JSON file with the results, and their messages are in Spanish. They don't cover real emulators, sound or speed.
 
 ## Help out
 

@@ -103,6 +103,25 @@ Si añades o quitas un `import` en `web/js`, ejecuta `node tools/precarga.mjs`. 
 | `web/themes/` | Los temas de la tienda y la [guía para crear uno](web/themes/GUIA.md) |
 | `android/` | La aplicación de Android, en Kotlin: las dos pantallas, el mando, la carpeta de juegos, los emuladores y el menú de pausa |
 | `tools/` | Programas para rehacer miniaturas, listas de imágenes y traducciones |
+| `tests/` | Las pruebas de principio a fin |
+
+## Pasar las pruebas
+
+Hace falta Node 22 o posterior. La primera abre todas las pantallas en un navegador Chromium y busca textos cortados, botones que no se pueden tocar, imágenes rotas y errores. Con la versión 109 se ve lo mismo que en la AYN Thor:
+
+```
+node tests/web.mjs <ruta de chrome> <carpeta de salida>
+```
+
+La segunda recorre el menú de pausa en un emulador de Android con dos pantallas simuladas. Un juego de prueba hace de RetroArch y de melonDS. Crea un emulador de Android 13 con una imagen AOSP (sin Google Play), arráncalo, compila Klak con `./gradlew assembleDebug` y ejecuta:
+
+```
+bash tests/android/compila.sh <carpeta de juegos>
+node tests/android/prepara.mjs android/app/build/outputs/apk/debug/app-debug.apk <carpeta de juegos>
+node tests/android/pausa.mjs <carpeta de salida>
+```
+
+`prepara.mjs` reinstala Klak y cambia ajustes de Android, así que se niega a funcionar en una consola de verdad. Las dos guardan capturas y un JSON con los resultados. No cubren los emuladores reales, el sonido ni la velocidad.
 
 ## Colaborar
 
